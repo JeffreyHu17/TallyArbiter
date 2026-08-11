@@ -3,11 +3,12 @@ import { Component, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angu
 import { FormsModule } from '@angular/forms'
 import { ActivatedRoute, Router } from '@angular/router'
 import { AuthService, LoginResponse } from 'src/app/_services/auth.service'
+import { TranslatePipe } from 'src/app/_pipes/translate.pipe'
 
 @Component({
 	selector: 'app-login',
 	standalone: true,
-	imports: [CommonModule, FormsModule],
+	imports: [CommonModule, FormsModule, TranslatePipe],
 	templateUrl: './login.component.html',
 	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrls: ['./login.component.scss'],

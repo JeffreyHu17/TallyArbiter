@@ -8,23 +8,25 @@
 		[(activeId)]="activeNavTab"
 	>
 		<ng-container ngbNavItem="sources_devices" *requireRole="'settings:sources_devices'">
-			<a ngbNavLink>Sources & Devices</a>
+			<a ngbNavLink>{{ 'Sources & Devices' | translate }}</a>
 			<ng-template ngbNavContent>
 				<div class="row">
 					<h3>
-						Sources
+						{{ 'Sources' | translate }}
 						<button class="btn btn-sm btn-success me-2" (click)="addSource(sourceModal)">
-							<i class="fas fa-plus"></i> Add
+							<i class="fas fa-plus"></i> {{ 'Add' | translate }}
 						</button>
 					</h3>
-					<span class="text-muted mt-3" *ngIf="socketService.sources.length == 0">No sources configured.</span>
+					<span class="text-muted mt-3" *ngIf="socketService.sources.length == 0">{{
+						'No sources configured.' | translate
+					}}</span>
 					<div class="table-responsive">
 						<table class="table table-hover align-middle" *ngIf="socketService.sources.length > 0">
 							<thead>
 								<tr>
-									<th>Name</th>
+									<th>{{ 'Name' | translate }}</th>
 									<th></th>
-									<th>Type</th>
+									<th>{{ 'Type' | translate }}</th>
 									<th style="min-width: 200px"></th>
 								</tr>
 							</thead>
@@ -38,17 +40,17 @@
 									<td>{{ source.sourceTypeName }}</td>
 									<td class="text-center">
 										<button class="btn btn-sm btn-secondary mx-1 my-1" (click)="editSource(source, sourceModal)">
-											<i class="fas fa-pen"></i> Edit
+											<i class="fas fa-pen"></i> {{ 'Edit' | translate }}
 										</button>
 										<button class="btn btn-sm btn-danger mx-1 my-1" (click)="deleteSource(source)">
-											<i class="fas fa-trash"></i> Delete
+											<i class="fas fa-trash"></i> {{ 'Delete' | translate }}
 										</button>
 										<button
 											class="btn btn-sm btn-warning mx-1 my-1"
 											*ngIf="!source.connected"
 											(click)="reconnect(source)"
 										>
-											<i class="fas fa-sync"></i> Reconnect
+											<i class="fas fa-sync"></i> {{ 'Reconnect' | translate }}
 										</button>
 									</td>
 								</tr>
@@ -57,15 +59,16 @@
 					</div>
 				</div>
 				<div class="alert alert-info mt-3" role="alert" *ngIf="getNetworkDiscoveryList().length > 0">
-					Found {{ getNetworkDiscoveryList().length }} new
-					{{ getNetworkDiscoveryList().length === 1 ? 'source' : 'sources' }} in your network.
+					{{ 'Found' | translate }} {{ getNetworkDiscoveryList().length }} {{ 'new' | translate }}
+					{{ (getNetworkDiscoveryList().length === 1 ? 'source' : 'sources') | translate }}
+					{{ 'in your network.' | translate }}
 					<div class="table-responsive">
 						<table class="table table-hover align-middle" *ngIf="getNetworkDiscoveryList().length > 0">
 							<thead>
 								<tr>
-									<th>IP/Host</th>
-									<th>Type</th>
-									<th>Name</th>
+									<th>{{ 'IP/Host' | translate }}</th>
+									<th>{{ 'Type' | translate }}</th>
+									<th>{{ 'Name' | translate }}</th>
 									<th></th>
 								</tr>
 							</thead>
@@ -82,14 +85,16 @@
 											</option>
 										</select>
 									</td>
-									<td>{{ getSourceTypeById(networkDiscovery.sourceId)?.label || 'Source type not found' }}</td>
+									<td>
+										{{ getSourceTypeById(networkDiscovery.sourceId)?.label || 'Source type not found' | translate }}
+									</td>
 									<td>{{ networkDiscovery.name }}</td>
 									<td>
 										<button
 											class="btn btn-sm btn-secondary"
 											(click)="addSourceByNetworkDiscovery(networkDiscovery, sourceModal)"
 										>
-											<i class="fas fa-plus"></i> Add
+											<i class="fas fa-plus"></i> {{ 'Add' | translate }}
 										</button>
 									</td>
 								</tr>
@@ -105,10 +110,10 @@
 			</ng-template>
 		</ng-container>
 		<ng-container ngbNavItem="listeners" *requireRole="'settings:listeners'">
-			<a ngbNavLink>Listeners</a>
+			<a ngbNavLink>{{ 'Listeners' | translate }}</a>
 			<ng-template ngbNavContent>
 				<div class="row">
-					<h3>Chat</h3>
+					<h3>{{ 'Chat' | translate }}</h3>
 					<div>
 						<div class="form-check form-switch">
 							<input
@@ -118,27 +123,28 @@
 								[(ngModel)]="socketService.chatEnabled"
 								(ngModelChange)="socketService.socket.emit('chat_enabled', $event)"
 							/>
-							<label class="form-check-label" for="chkChatEnabled">Enable Chat</label>
+							<label class="form-check-label" for="chkChatEnabled">{{ 'Enable Chat' | translate }}</label>
 						</div>
-						<span class="text-muted mt-3 d-block"
-							>Allows the Producer page and supported listener clients to exchange messages. When turned off, the chat
-							box is hidden and the server rejects any messages sent to it. Connect/disconnect and test mode notices are
-							still delivered.</span
-						>
+						<span class="text-muted mt-3 d-block">{{
+							'Allows the Producer page and supported listener clients to exchange messages. When turned off, the chat box is hidden and the server rejects any messages sent to it. Connect/disconnect and test mode notices are still delivered.'
+								| translate
+						}}</span>
 					</div>
 				</div>
 				<hr class="my-5" />
 				<div class="row">
-					<h3>Connected Listeners</h3>
-					<span class="text-muted mt-3" *ngIf="socketService.listenerClients.length == 0">No listeners connected.</span>
+					<h3>{{ 'Connected Listeners' | translate }}</h3>
+					<span class="text-muted mt-3" *ngIf="socketService.listenerClients.length == 0">{{
+						'No listeners connected.' | translate
+					}}</span>
 					<div class="table-responsive">
 						<table class="table table-hover align-middle" *ngIf="socketService.listenerClients.length > 0">
 							<thead>
 								<tr>
-									<th>IP Address</th>
+									<th>{{ 'IP Address' | translate }}</th>
 									<th></th>
-									<th class="bg-light">Type</th>
-									<th>Device</th>
+									<th class="bg-light">{{ 'Type' | translate }}</th>
+									<th>{{ 'Device' | translate }}</th>
 									<th></th>
 								</tr>
 							</thead>
@@ -166,14 +172,14 @@
 											*ngIf="listenerClient.inactive"
 											(click)="deleteListener(listenerClient)"
 										>
-											<i class="fas fa-trash"></i> Delete
+											<i class="fas fa-trash"></i> {{ 'Delete' | translate }}
 										</button>
 										<button
 											class="btn btn-sm btn-info mx-1 my-1"
 											*ngIf="!listenerClient.inactive && listenerClient.canBeFlashed"
 											(click)="flash(listenerClient)"
 										>
-											<i class="fas fa-exclamation"></i> Flash
+											<i class="fas fa-exclamation"></i> {{ 'Flash' | translate }}
 										</button>
 									</td>
 								</tr>
@@ -183,13 +189,15 @@
 				</div>
 				<hr class="my-5" />
 				<div class="row">
-					<h3>Connected vMix Listeners</h3>
-					<span class="text-muted mt-3" *ngIf="socketService.vmixClients.length == 0">No listeners connected.</span>
+					<h3>{{ 'Connected vMix Listeners' | translate }}</h3>
+					<span class="text-muted mt-3" *ngIf="socketService.vmixClients.length == 0">{{
+						'No listeners connected.' | translate
+					}}</span>
 					<div class="table-responsive">
 						<table class="table table-hover align-middle" *ngIf="socketService.vmixClients.length > 0">
 							<thead>
 								<tr>
-									<th>IP Address</th>
+									<th>{{ 'IP Address' | translate }}</th>
 								</tr>
 							</thead>
 							<tbody>
@@ -203,9 +211,9 @@
 				<hr class="my-5" />
 				<div class="row">
 					<h3>
-						TSL Clients
+						{{ 'TSL Clients' | translate }}
 						<button class="btn btn-sm btn-success mr-1" (click)="addTSLClient(tslClientModal)">
-							<i class="fas fa-plus"></i> Add
+							<i class="fas fa-plus"></i> {{ 'Add' | translate }}
 						</button>
 					</h3>
 					<div>
@@ -217,19 +225,21 @@
 								[(ngModel)]="socketService.tslclients_1secupdate"
 								(ngModelChange)="socketService.socket.emit('tslclients_1secupdate', $event)"
 							/>
-							<label class="form-check-label" for="chkTSLClients_1SecUpdate">1-Second Updates</label>
+							<label class="form-check-label" for="chkTSLClients_1SecUpdate">{{
+								'1-Second Updates' | translate
+							}}</label>
 						</div>
-						<span class="text-muted mt-3 d-block" *ngIf="socketService.tslClients.length == 0"
-							>No TSL Listener Clients configured.</span
-						>
+						<span class="text-muted mt-3 d-block" *ngIf="socketService.tslClients.length == 0">{{
+							'No TSL Listener Clients configured.' | translate
+						}}</span>
 						<div class="table-responsive">
 							<table class="table table-hover align-middle" *ngIf="socketService.tslClients.length > 0">
 								<thead>
 									<tr>
-										<th>IP</th>
-										<th>Port</th>
-										<th>Protocol</th>
-										<th>Transport</th>
+										<th>{{ 'IP' | translate }}</th>
+										<th>{{ 'Port' | translate }}</th>
+										<th>{{ 'Protocol' | translate }}</th>
+										<th>{{ 'Transport' | translate }}</th>
 										<th></th>
 									</tr>
 								</thead>
@@ -248,10 +258,10 @@
 												class="btn btn-sm btn-secondary mx-1 my-1"
 												(click)="editTSLClient(tslClient, tslClientModal)"
 											>
-												<i class="fas fa-pen"></i> Edit
+												<i class="fas fa-pen"></i> {{ 'Edit' | translate }}
 											</button>
 											<button class="btn btn-sm btn-danger mx-1 my-1" (click)="deleteTSLClient(tslClient)">
-												<i class="fas fa-trash"></i> Delete
+												<i class="fas fa-trash"></i> {{ 'Delete' | translate }}
 											</button>
 										</td>
 									</tr>
@@ -264,29 +274,29 @@
 			</ng-template>
 		</ng-container>
 		<ng-container ngbNavItem="cloud" *requireRole="'settings:cloud'">
-			<a ngbNavLink>Cloud</a>
+			<a ngbNavLink>{{ 'Cloud' | translate }}</a>
 			<ng-template ngbNavContent>
 				<div class="row">
 					<div class="mb-3">
-						<h3><i class="fas fa-cloud text-muted"></i> Cloud Settings</h3>
+						<h3><i class="fas fa-cloud text-muted"></i> {{ 'Cloud Settings' | translate }}</h3>
 					</div>
 					<div class="col-md-6 col-xs-12">
 						<h3>
-							Destinations
+							{{ 'Destinations' | translate }}
 							<button class="btn btn-sm btn-success" (click)="addCloudDestination(cloudDestinationModal)">
-								<i class="fas fa-plus"></i> Add
+								<i class="fas fa-plus"></i> {{ 'Add' | translate }}
 							</button>
 						</h3>
-						<span class="text-muted mt-3" *ngIf="socketService.cloudDestinations.length == 0"
-							>No cloud destinations configured.</span
-						>
+						<span class="text-muted mt-3" *ngIf="socketService.cloudDestinations.length == 0">{{
+							'No cloud destinations configured.' | translate
+						}}</span>
 						<div class="table-responsive">
 							<table class="table table-hover align-middle" *ngIf="socketService.cloudDestinations.length > 0">
 								<thead>
 									<tr>
-										<th>Host</th>
-										<th>Port</th>
-										<th>Key</th>
+										<th>{{ 'Host' | translate }}</th>
+										<th>{{ 'Port' | translate }}</th>
+										<th>{{ 'Key' | translate }}</th>
 										<th></th>
 										<th></th>
 									</tr>
@@ -300,34 +310,36 @@
 										<td>{{ cloudDestination.port }}</td>
 										<td>{{ cloudDestination.key }}</td>
 										<td>
-											<span *ngIf="cloudDestination.status == 'invalid_key'" class="text-danger">Invalid Key!</span>
+											<span *ngIf="cloudDestination.status == 'invalid_key'" class="text-danger">{{
+												'Invalid Key!' | translate
+											}}</span>
 										</td>
 										<td class="text-center">
 											<button
 												class="btn btn-sm btn-secondary mx-1 my-1"
 												(click)="editCloudDestination(cloudDestination, cloudDestinationModal)"
 											>
-												<i class="fas fa-pen"></i> Edit
+												<i class="fas fa-pen"></i> {{ 'Edit' | translate }}
 											</button>
 											<button
 												class="btn btn-sm btn-danger mx-1 my-1"
 												(click)="deleteCloudDestination(cloudDestination)"
 											>
-												<i class="fas fa-trash"></i> Delete
+												<i class="fas fa-trash"></i> {{ 'Delete' | translate }}
 											</button>
 											<button
 												class="btn btn-sm btn-warning mx-1 my-1"
 												*ngIf="cloudDestination.status == 'disconnected'"
 												(click)="reconnectCloudDestination(cloudDestination)"
 											>
-												<i class="fas fa-sync"></i> Reconnect
+												<i class="fas fa-sync"></i> {{ 'Reconnect' | translate }}
 											</button>
 											<button
 												class="btn btn-sm btn-dark mx-1 my-1"
 												*ngIf="cloudDestination.status == 'connected'"
 												(click)="disconnectCloudDestination(cloudDestination)"
 											>
-												<i class="fas fa-times"></i> Disconnect
+												<i class="fas fa-times"></i> {{ 'Disconnect' | translate }}
 											</button>
 										</td>
 									</tr>
@@ -337,17 +349,19 @@
 					</div>
 					<div class="col-md-6 col-xs-12 mt-3">
 						<h4>
-							Keys
+							{{ 'Keys' | translate }}
 							<button class="btn btn-sm btn-success" (click)="addCloudKey(cloudKeyModal)">
-								<i class="fas fa-plus"></i> Add
+								<i class="fas fa-plus"></i> {{ 'Add' | translate }}
 							</button>
 						</h4>
-						<span class="text-muted mt-3" *ngIf="socketService.cloudKeys.length == 0">No cloud keys configured.</span>
+						<span class="text-muted mt-3" *ngIf="socketService.cloudKeys.length == 0">{{
+							'No cloud keys configured.' | translate
+						}}</span>
 						<div class="table-responsive">
 							<table class="table table-hover align-middle" *ngIf="socketService.cloudKeys.length > 0">
 								<thead>
 									<tr>
-										<th>Key</th>
+										<th>{{ 'Key' | translate }}</th>
 										<th></th>
 									</tr>
 								</thead>
@@ -356,7 +370,7 @@
 										<td>{{ key }}</td>
 										<td>
 											<button class="btn btn-sm btn-danger" (click)="deleteCloudKey(key)">
-												<i class="fas fa-trash"></i> Delete
+												<i class="fas fa-trash"></i> {{ 'Delete' | translate }}
 											</button>
 										</td>
 									</tr>
@@ -367,16 +381,16 @@
 				</div>
 				<div class="row mt-4">
 					<div class="col">
-						<h4>Clients</h4>
-						<span class="text-muted mt-3" *ngIf="socketService.cloudClients.length == 0"
-							>No cloud clients connected.</span
-						>
+						<h4>{{ 'Clients' | translate }}</h4>
+						<span class="text-muted mt-3" *ngIf="socketService.cloudClients.length == 0">{{
+							'No cloud clients connected.' | translate
+						}}</span>
 						<div class="table-responsive">
 							<table class="table table-hover align-middle" *ngIf="socketService.cloudClients.length > 0">
 								<thead>
 									<tr>
-										<th>IP</th>
-										<th>Key</th>
+										<th>{{ 'IP' | translate }}</th>
+										<th>{{ 'Key' | translate }}</th>
 										<th></th>
 									</tr>
 								</thead>
@@ -386,7 +400,7 @@
 										<td>{{ client.key }}</td>
 										<td>
 											<button class="btn btn-sm btn-danger" (click)="removeCloudClient(client)">
-												<i class="fas fa-trash"></i> Remove
+												<i class="fas fa-trash"></i> {{ 'Remove' | translate }}
 											</button>
 										</td>
 									</tr>
@@ -398,14 +412,14 @@
 			</ng-template>
 		</ng-container>
 		<ng-container ngbNavItem="testing" *requireRole="'settings:testing'">
-			<a ngbNavLink>Testing</a>
+			<a ngbNavLink>{{ 'Testing' | translate }}</a>
 			<ng-template ngbNavContent>
 				<div *ngIf="checkTestMode() == false; else testModeOffButton">
 					<button class="btn btn-secondary mb-5" (click)="setTestMode(true, socketService.testModeInterval)">
-						<i class="fas fa-vial"></i> Turn On Test Mode
+						<i class="fas fa-vial"></i> {{ 'Turn On Test Mode' | translate }}
 					</button>
 					<div class="mb-3 form-check">
-						<label for="testModeInterval" class="form-label">Interval (ms) between changes</label>
+						<label for="testModeInterval" class="form-label">{{ 'Interval (ms) between changes' | translate }}</label>
 						<input
 							type="number"
 							class="form-control w-25"
@@ -416,7 +430,7 @@
 				</div>
 				<ng-template #testModeOffButton>
 					<button class="btn btn-secondary mb-5" (click)="setTestMode(false)">
-						<i class="fas fa-vial"></i> Turn Off Test Mode
+						<i class="fas fa-vial"></i> {{ 'Turn Off Test Mode' | translate }}
 					</button>
 				</ng-template>
 				<i *ngIf="checkTestMode()" class="fas fa-vial fa-spin fa-4x text-secondary float-end"></i>
@@ -424,27 +438,27 @@
 			</ng-template>
 		</ng-container>
 		<ng-container ngbNavItem="config" *requireRole="'settings:config'">
-			<a ngbNavLink>Config</a>
+			<a ngbNavLink>{{ 'Config' | translate }}</a>
 			<ng-template ngbNavContent>
 				<div class="row">
-					<h3>Bus Options</h3>
+					<h3>{{ 'Bus Options' | translate }}</h3>
 					<div>
-						<span class="text-muted mt-3 d-block" *ngIf="socketService.busOptions.length == 0"
-							>No Bus Options configured.</span
-						>
+						<span class="text-muted mt-3 d-block" *ngIf="socketService.busOptions.length == 0">{{
+							'No Bus Options configured.' | translate
+						}}</span>
 						<div class="table-responsive">
 							<table class="table table-hover align-middle" *ngIf="socketService.busOptions.length > 0">
 								<thead>
 									<tr>
-										<th>Label</th>
-										<th>Type</th>
-										<th>Color</th>
+										<th>{{ 'Label' | translate }}</th>
+										<th>{{ 'Type' | translate }}</th>
+										<th>{{ 'Color' | translate }}</th>
 										<th></th>
 									</tr>
 								</thead>
 								<tbody>
 									<tr *ngFor="let busOption of socketService.busOptions">
-										<td>{{ busOption.label }}</td>
+										<td>{{ busOption.label | translate }}</td>
 										<td>{{ busOption.type }}</td>
 										<td>
 											<span class="color-box me-3 align-middle" [style.background-color]="busOption.color"></span
@@ -452,7 +466,7 @@
 										</td>
 										<td>
 											<button class="btn btn-sm btn-secondary" (click)="editBusOption(busOption, busOptionModal)">
-												<i class="fas fa-pen"></i> Edit
+												<i class="fas fa-pen"></i> {{ 'Edit' | translate }}
 											</button>
 										</td>
 									</tr>
@@ -460,45 +474,53 @@
 							</table>
 						</div>
 						<button class="btn btn-sm btn-success" (click)="addBusOption(busOptionModal)">
-							<i class="fas fa-plus"></i> Add
+							<i class="fas fa-plus"></i> {{ 'Add' | translate }}
 						</button>
 					</div>
 				</div>
 				<div *ngIf="!configLoaded" class="d-flex justify-content-center mt-3 pt-3">
-					<div class="spinner spinner-border text-dark"><p style="margin-left: 0.5 rem">Loading config...</p></div>
+					<div class="spinner spinner-border text-dark">
+						<p style="margin-left: 0.5 rem">{{ 'Loading config...' | translate }}</p>
+					</div>
 				</div>
 				<div *ngIf="configLoaded">
 					<hr class="my-3" />
 					<div class="row">
-						<h3>Config tools</h3>
-						<div class="btn-group" role="group" aria-label="Basic example">
+						<h3>{{ 'Config tools' | translate }}</h3>
+						<div class="btn-group" role="group" aria-label="{{ 'Basic example' | translate }}">
 							<button type="button" class="btn btn-primary" style="font-size: 1.2em" (click)="importConfig()">
-								<i class="fas fa-upload"></i> Import
+								<i class="fas fa-upload"></i> {{ 'Import' | translate }}
 							</button>
 							<button type="button" class="btn btn-secondary" style="font-size: 1.2em" (click)="exportConfig()">
-								<i class="fas fa-download"></i> Export
+								<i class="fas fa-download"></i> {{ 'Export' | translate }}
 							</button>
 						</div>
 					</div>
 					<hr class="my-3" />
 					<div class="alert alert-danger" role="alert">
-						<i class="fas fa-exclamation-triangle"></i> Please note that updating your config manually shouldn't be
-						necessary and it's not recommended. Continue at your own risk.
+						<i class="fas fa-exclamation-triangle"></i>
+						{{
+							"Please note that updating your config manually shouldn't be necessary and it's not recommended. Continue at your own risk."
+								| translate
+						}}
 					</div>
 					<div class="row" *ngIf="configWarnings.length > 0">
-						<h3>Config Warnings</h3>
+						<h3>{{ 'Config Warnings' | translate }}</h3>
 						<div class="alert alert-warning" role="alert">
 							<div class="d-flex justify-content-between align-items-center mb-3">
 								<p class="mb-0">
-									<i class="fas fa-exclamation-triangle"></i> Some configuration properties are missing and will use
-									default values.
+									<i class="fas fa-exclamation-triangle"></i>
+									{{ 'Some configuration properties are missing and will use default values.' | translate }}
 								</p>
 								<button
 									class="btn btn-warning"
 									(click)="fixAllConfigWarnings()"
-									[title]="'Apply all default values (' + configWarnings.length + ' fixes)'"
+									[title]="
+										'Apply all default values ({{count}} fixes)'
+											| translate: undefined : { count: configWarnings.length }
+									"
 								>
-									<i class="fas fa-wrench"></i> Fix All ({{ configWarnings.length }})
+									<i class="fas fa-wrench"></i> {{ 'Fix All' | translate }} ({{ configWarnings.length }})
 								</button>
 							</div>
 							<div *ngFor="let warning of configWarnings" class="mb-2">
@@ -506,25 +528,25 @@
 									<i
 										class="fas fa-exclamation-circle text-warning me-2"
 										style="cursor: pointer; font-size: 1.2em"
-										[title]="warning.message + ' Double-click to apply fix.'"
+										[title]="(warning.message | translate) + ' ' + ('Double-click to apply fix.' | translate)"
 										(dblclick)="fixConfigWarning(warning)"
 									></i>
 									<span class="flex-grow-1">
-										<strong>{{ warning.path }}:</strong> {{ warning.message }}
+										<strong>{{ warning.path }}:</strong> {{ warning.message | translate }}
 									</span>
 									<button
 										class="btn btn-sm btn-warning ms-2"
 										(click)="fixConfigWarning(warning)"
-										[title]="'Apply default value for ' + warning.path"
+										[title]="'Apply default value for {{path}}' | translate: undefined : { path: warning.path }"
 									>
-										<i class="fas fa-wrench"></i> Fix
+										<i class="fas fa-wrench"></i> {{ 'Fix' | translate }}
 									</button>
 								</div>
 							</div>
 						</div>
 					</div>
 					<div class="row">
-						<h3>Config editor</h3>
+						<h3>{{ 'Config editor' | translate }}</h3>
 						<json-editor
 							[options]="jsonEditorOptions"
 							[data]="config"
@@ -533,13 +555,13 @@
 						></json-editor>
 						<div style="display: flex; justify-content: flex-end">
 							<button class="btn btn-primary m-1" (click)="saveConfig()" [disabled]="!updatedConfigValid">
-								Save config
+								{{ 'Save config' | translate }}
 							</button>
 						</div>
 					</div>
 					<hr class="my-3" />
 					<div class="row">
-						<h3>Raw Config editor</h3>
+						<h3>{{ 'Raw Config editor' | translate }}</h3>
 						<textarea
 							class="form-control"
 							id="exampleFormControlTextarea1"
@@ -547,39 +569,42 @@
 							[(ngModel)]="updatedRawConfig"
 						></textarea>
 						<div style="display: flex; justify-content: flex-end">
-							<button class="btn btn-primary m-1" (click)="saveRawConfig()">Save config</button>
+							<button class="btn btn-primary m-1" (click)="saveRawConfig()">{{ 'Save config' | translate }}</button>
 						</div>
 					</div>
 				</div>
 			</ng-template>
 		</ng-container>
 		<ng-container ngbNavItem *requireRole="'settings:users'">
-			<a ngbNavLink>Users</a>
+			<a ngbNavLink>{{ 'Users' | translate }}</a>
 			<ng-template ngbNavContent>
 				<div class="row">
 					<h3>
-						Users
+						{{ 'Users' | translate }}
 						<button class="btn btn-sm btn-success me-2" (click)="addUser(userModal)">
-							<i class="fas fa-plus"></i> Add
+							<i class="fas fa-plus"></i> {{ 'Add' | translate }}
 						</button>
 					</h3>
 					<div>
 						<div class="alert alert-warning" *ngIf="socketService.defaultPasswordUsers.length > 0">
 							<i class="fas fa-exclamation-triangle me-2"></i>
 							<strong>{{ socketService.defaultPasswordUsers.join(', ') }}</strong>
-							{{ socketService.defaultPasswordUsers.length === 1 ? 'is' : 'are' }} still using the default password that
-							Tally Arbiter ships with. Anyone who can reach this server can sign in. Please set a real password below —
-							this will be enforced in a future release.
+							{{
+								(socketService.defaultPasswordUsers.length === 1
+									? 'is still using the default password that Tally Arbiter ships with. Anyone who can reach this server can sign in. Please set a real password below — this will be enforced in a future release.'
+									: 'are still using the default password that Tally Arbiter ships with. Anyone who can reach this server can sign in. Please set real passwords below — this will be enforced in a future release.'
+								) | translate
+							}}
 						</div>
-						<span class="text-muted mt-3 d-block" *ngIf="socketService.users.length == 0"
-							>No user found. This should not happen... Please, open a bug report on Github.</span
-						>
+						<span class="text-muted mt-3 d-block" *ngIf="socketService.users.length == 0">{{
+							'No user found. This should not happen... Please, open a bug report on Github.' | translate
+						}}</span>
 						<div class="table-responsive">
 							<table class="table table-hover align-middle" *ngIf="socketService.users.length > 0">
 								<thead>
 									<tr>
-										<th>Username</th>
-										<th>Roles</th>
+										<th>{{ 'Username' | translate }}</th>
+										<th>{{ 'Roles' | translate }}</th>
 										<th></th>
 										<th></th>
 									</tr>
@@ -590,7 +615,7 @@
 										<td>{{ user.roles.toString().replaceAll(';', ', ') }}</td>
 										<td>
 											<button class="btn btn-sm btn-secondary" (click)="editUser(user, userModal)">
-												<i class="fas fa-pen"></i> Edit
+												<i class="fas fa-pen"></i> {{ 'Edit' | translate }}
 											</button>
 										</td>
 										<td>
@@ -599,7 +624,7 @@
 												(click)="deleteUserButton(user)"
 												[disabled]="socketService.users.length === 1"
 											>
-												<i class="fas fa-trash"></i> Delete
+												<i class="fas fa-trash"></i> {{ 'Delete' | translate }}
 												<i
 													class="fas fa-exclamation-triangle"
 													*ngIf="authService.profile.username === user.username"
@@ -615,18 +640,20 @@
 			</ng-template>
 		</ng-container>
 		<ng-container ngbNavItem="logs">
-			<a ngbNavLink>Logs</a>
+			<a ngbNavLink>{{ 'Logs' | translate }}</a>
 			<ng-template ngbNavContent>
 				<div class="row">
 					<div class="col-xs-12 col-md-6 mt-3" id="divContainer_Logs">
 						<h3>
-							Logs
+							{{ 'Logs' | translate }}
 							<select
 								class="form-select d-inline w-50"
 								[ngModel]="currentLogLevel"
 								(ngModelChange)="setLogLevel($event)"
 							>
-								<option *ngFor="let logLevel of logLevels" [value]="logLevel.id">{{ logLevel.title }}</option>
+								<option *ngFor="let logLevel of logLevels" [value]="logLevel.id">
+									{{ logLevel.title | translate }}
+								</option>
 							</select>
 						</h3>
 						<div class="logs bg-light p-1" #logsContainer>
@@ -647,7 +674,7 @@
 						</div>
 					</div>
 					<div class="col-xs-12 col-md-6 mt-3" id="divContainer_TallyData">
-						<h3>Tally Data</h3>
+						<h3>{{ 'Tally Data' | translate }}</h3>
 						<div class="logs bg-light p-1" #tallyDataContainer>
 							<span class="d-block" *ngFor="let log of socketService.tallyData"
 								>[{{ log.datetime | date: 'shortDate' }} {{ log.datetime | date: 'shortTime' }}] {{ log.log }}</span
@@ -657,16 +684,16 @@
 				</div>
 				<div *ngIf="socketService.remoteErrorOpt == false; else optOutButton">
 					<button class="btn btn-dark my-3" (click)="optInErrorReporting()">
-						<i class="fas fa-remove"></i> Opt in to remote error reporting
+						<i class="fas fa-remove"></i> {{ 'Opt in to remote error reporting' | translate }}
 					</button>
 				</div>
 				<ng-template #optOutButton>
 					<button class="btn btn-dark my-3" (click)="optOutErrorReporting()">
-						<i class="fas fa-remove"></i> Opt out of remote error reporting
+						<i class="fas fa-remove"></i> {{ 'Opt out of remote error reporting' | translate }}
 					</button>
 				</ng-template>
 				<div class="text-muted my-3">
-					Version {{ socketService.version }} - <a routerLink="/errors">Go to error reports list</a>
+					Version {{ socketService.version }} - <a routerLink="/errors">{{ 'Go to error reports list' | translate }}</a>
 				</div>
 			</ng-template>
 		</ng-container>
@@ -680,20 +707,22 @@
 
 <ng-template #devicesTable let-editMode="editMode">
 	<h3>
-		Devices
+		{{ 'Devices' | translate }}
 		<button class="btn btn-sm btn-success" *ngIf="editMode" (click)="addDevice(deviceModal)">
-			<i class="fas fa-plus"></i> Add
+			<i class="fas fa-plus"></i> {{ 'Add' | translate }}
 		</button>
 	</h3>
-	<span class="text-muted mt-3" *ngIf="socketService.devices.length == 0">No devices configured.</span>
+	<span class="text-muted mt-3" *ngIf="socketService.devices.length == 0">{{
+		'No devices configured.' | translate
+	}}</span>
 	<div class="table-responsive">
 		<table class="table table-hover align-middle" *ngIf="socketService.devices.length > 0">
 			<thead>
 				<tr>
-					<th *ngFor="let bus of socketService.busOptionsVisible">{{ bus.label }}</th>
-					<th style="min-width: 100px">Name</th>
+					<th *ngFor="let bus of socketService.busOptionsVisible">{{ bus.label | translate }}</th>
+					<th style="min-width: 100px">{{ 'Name' | translate }}</th>
 					<th></th>
-					<th style="min-width: 200px">Description</th>
+					<th style="min-width: 200px">{{ 'Description' | translate }}</th>
 					<th style="min-width: 250px" *ngIf="editMode"></th>
 				</tr>
 			</thead>
@@ -713,23 +742,30 @@
 					<td>{{ device.description }}</td>
 					<td *ngIf="editMode" class="text-center">
 						<button class="btn btn-sm btn-secondary mx-1 my-1" (click)="editDevice(device, deviceModal)">
-							<i class="fas fa-pen"></i> Edit
+							<i class="fas fa-pen"></i> {{ 'Edit' | translate }}
 						</button>
 						<button class="btn btn-sm btn-secondary mx-1 my-1" (click)="editDeviceSources(device, deviceSourcesModal)">
-							<i class="fas fa-link"></i> Edit Sources ({{ getDeviceSourcesByDeviceId(device.id).length }})
+							<i class="fas fa-link"></i> {{ 'Edit Sources' | translate }} ({{
+								getDeviceSourcesByDeviceId(device.id).length
+							}})
 						</button>
 						<button class="btn btn-sm btn-secondary mx-1 my-1" (click)="editDeviceActions(device, deviceActionsModal)">
-							<i class="fas fa-play"></i> Edit Actions ({{ getDeviceActionsByDeviceId(device.id).length }})
+							<i class="fas fa-play"></i> {{ 'Edit Actions' | translate }} ({{
+								getDeviceActionsByDeviceId(device.id).length
+							}})
 						</button>
 						<button
 							class="btn btn-sm btn-secondary mx-1 my-1"
-							title="Create a copy of this device, along with its sources and actions. The copy is created disabled and without a TSL address."
+							title="{{
+								'Create a copy of this device, along with its sources and actions. The copy is created disabled and without a TSL address.'
+									| translate
+							}}"
 							(click)="duplicateDevice(device)"
 						>
-							<i class="fas fa-copy"></i> Duplicate
+							<i class="fas fa-copy"></i> {{ 'Duplicate' | translate }}
 						</button>
 						<button class="btn btn-sm btn-danger mx-1 my-1" (click)="deleteDevice(device)">
-							<i class="fas fa-trash"></i> Delete
+							<i class="fas fa-trash"></i> {{ 'Delete' | translate }}
 						</button>
 					</td>
 				</tr>
@@ -740,43 +776,47 @@
 
 <ng-template #sourceModal let-modal>
 	<div class="modal-header">
-		<h4 class="modal-title" id="modal-basic-title">{{ editingSource ? 'Edit' : 'Add' }} Source</h4>
+		<h4 class="modal-title" id="modal-basic-title">
+			{{ (editingSource ? 'Edit' : 'Add') | translate }} {{ 'Source' | translate }}
+		</h4>
 		<button class="btn" (click)="modal.dismiss()"><span>&times;</span></button>
 	</div>
 	<div class="modal-body">
 		<ng-container *ngIf="editingSource">
 			<div class="mb-3">
-				<label for="sourceId" class="form-label">Source Id</label>
+				<label for="sourceId" class="form-label">{{ 'Source Id' | translate }}</label>
 				<input type="text" id="sourceId" class="form-control" disabled [ngModel]="currentSource.id" />
 			</div>
 			<div class="mb-3">
-				<label for="sourceType" class="form-label">Source Type</label>
+				<label for="sourceType" class="form-label">{{ 'Source Type' | translate }}</label>
 				<select id="sourceType" class="form-select" disabled>
 					<option>
-						{{ socketService.sourceTypes[currentSourceSelectedTypeIdx!].label }}
+						{{ socketService.sourceTypes[currentSourceSelectedTypeIdx!].label | translate }}
 					</option>
 				</select>
 			</div>
 		</ng-container>
 		<ng-container *ngIf="!editingSource">
 			<select class="form-select" ngbAutofocus [(ngModel)]="currentSourceSelectedTypeIdx">
-				<option selected disabled [value]="undefined">-- Choose Source Type --</option>
+				<option selected disabled [value]="undefined">{{ '-- Choose Source Type --' | translate }}</option>
 				<option *ngFor="let sourceType of socketService.sourceTypes; index as index" [value]="index">
-					{{ sourceType.label }}
+					{{ sourceType.label | translate }}
 				</option>
 			</select>
 		</ng-container>
 		<div *ngIf="currentSourceSelectedTypeIdx !== undefined">
-			<p>{{ socketService.sourceTypes[currentSourceSelectedTypeIdx].help }}</p>
+			<p>{{ socketService.sourceTypes[currentSourceSelectedTypeIdx].help | translate }}</p>
 			<div class="mb-3">
-				<label for="sourceName" class="form-label">Source Name<span class="text-danger">*</span></label>
+				<label for="sourceName" class="form-label"
+					>{{ 'Source Name' | translate }}<span class="text-danger">*</span></label
+				>
 				<input type="text" class="form-control" id="sourceName" [(ngModel)]="currentSource.name" />
 			</div>
 			<ng-container *ngFor="let field of getOptionFields(socketService.sourceTypes[currentSourceSelectedTypeIdx])">
 				<ng-container [ngSwitch]="field.fieldType">
 					<div class="mb-3" *ngSwitchCase="'text'">
 						<label [for]="field.fieldName" class="form-label"
-							>{{ field.fieldLabel }}<span class="text-danger" *ngIf="!field.optional">*</span></label
+							>{{ field.fieldLabel | translate }}<span class="text-danger" *ngIf="!field.optional">*</span></label
 						>
 						<input
 							type="text"
@@ -787,7 +827,7 @@
 					</div>
 					<div class="mb-3" *ngSwitchCase="'password'">
 						<label [for]="field.fieldName" class="form-label"
-							>{{ field.fieldLabel }}<span class="text-danger" *ngIf="!field.optional">*</span></label
+							>{{ field.fieldLabel | translate }}<span class="text-danger" *ngIf="!field.optional">*</span></label
 						>
 						<input
 							type="password"
@@ -799,7 +839,7 @@
 					</div>
 					<div class="mb-3" *ngSwitchCase="['port', 'number'].includes(field.fieldType) ? field.fieldType : ''">
 						<label [for]="field.fieldName" class="form-label"
-							>{{ field.fieldLabel }}<span class="text-danger" *ngIf="!field.optional">*</span></label
+							>{{ field.fieldLabel | translate }}<span class="text-danger" *ngIf="!field.optional">*</span></label
 						>
 						<input
 							type="number"
@@ -810,7 +850,7 @@
 					</div>
 					<div class="mb-3" *ngSwitchCase="'multiselect'">
 						<label [for]="field.fieldName" class="form-label"
-							>{{ field.fieldLabel }}<span class="text-danger" *ngIf="!field.optional">*</span></label
+							>{{ field.fieldLabel | translate }}<span class="text-danger" *ngIf="!field.optional">*</span></label
 						>
 						<select
 							class="form-select"
@@ -819,41 +859,41 @@
 							[(ngModel)]="currentSource.data[field.fieldName]"
 						>
 							<option *ngFor="let option of field.options" [value]="option.id">
-								{{ option.label }}
+								{{ option.label | translate }}
 							</option>
 						</select>
-						<small class="form-text">Use Ctrl to select multiple items.</small>
+						<small class="form-text">{{ 'Use Ctrl to select multiple items.' | translate }}</small>
 					</div>
 					<div class="mb-3" *ngSwitchCase="'dropdown'">
 						<label [for]="field.fieldName" class="form-label"
-							>{{ field.fieldLabel }}<span class="text-danger" *ngIf="!field.optional">*</span></label
+							>{{ field.fieldLabel | translate }}<span class="text-danger" *ngIf="!field.optional">*</span></label
 						>
 						<select class="form-select" [id]="field.fieldName" [(ngModel)]="currentSource.data[field.fieldName]">
 							<option *ngFor="let option of field.options" [value]="option.id">
-								{{ option.label }}
+								{{ option.label | translate }}
 							</option>
 						</select>
 					</div>
 					<div class="mb-3" *ngSwitchCase="'info'">
-						<label class="form-label">{{ field.fieldLabel }}</label
+						<label class="form-label">{{ field.fieldLabel | translate }}</label
 						><br />
-						<small class="form-text">{{ field.text }}</small>
+						<small class="form-text">{{ field.text | translate }}</small>
 					</div>
 				</ng-container>
 			</ng-container>
 			<ng-container *ngIf="editingSource">
 				<div class="mb-3 form-check">
 					<input type="checkbox" class="form-check-input" id="enabled" [(ngModel)]="currentSource.enabled" />
-					<label class="form-check-label" for="enabled">Enabled</label>
+					<label class="form-check-label" for="enabled">{{ 'Enabled' | translate }}</label>
 				</div>
 				<div class="mb-3 form-check">
 					<input type="checkbox" class="form-check-input" id="reconnect" [(ngModel)]="currentSource.reconnect" />
-					<label class="form-check-label" for="reconnect">Reconnect</label>
+					<label class="form-check-label" for="reconnect">{{ 'Reconnect' | translate }}</label>
 				</div>
 			</ng-container>
 			<div class="d-flex justify-content-end">
 				<button class="btn btn-primary" (click)="saveCurrentSource()">
-					<i class="fas fa-save"></i> {{ editingSource ? 'Save Changes' : 'Add Source' }}
+					<i class="fas fa-save"></i> {{ (editingSource ? 'Save Changes' : 'Add Source') | translate }}
 				</button>
 			</div>
 		</div>
@@ -862,29 +902,33 @@
 
 <ng-template #deviceModal let-modal>
 	<div class="modal-header">
-		<h4 class="modal-title" id="modal-basic-title">{{ editingSource ? 'Edit' : 'Add' }} Device</h4>
+		<h4 class="modal-title" id="modal-basic-title">
+			{{ (editingSource ? 'Edit' : 'Add') | translate }} {{ 'Device' | translate }}
+		</h4>
 		<button class="btn" (click)="modal.dismiss()"><span>&times;</span></button>
 	</div>
 	<div class="modal-body">
 		<ng-container *ngIf="editingDevice">
 			<div class="mb-3">
-				<label for="deviceId" class="form-label">Device Id</label>
+				<label for="deviceId" class="form-label">{{ 'Device Id' | translate }}</label>
 				<input type="text" id="sourceId" class="form-control" disabled [ngModel]="currentDevice.id" />
 			</div>
 		</ng-container>
 
 		<div class="mb-3">
-			<label for="deviceName" class="form-label">Device Name</label>
+			<label for="deviceName" class="form-label">{{ 'Device Name' | translate }}</label>
 			<input type="text" class="form-control" id="deviceName" [(ngModel)]="currentDevice.name" />
 		</div>
 		<div class="mb-3">
-			<label for="deviceDescription" class="form-label">Device Description</label>
+			<label for="deviceDescription" class="form-label">{{ 'Device Description' | translate }}</label>
 			<input type="text" class="form-control" id="deviceDescription" [(ngModel)]="currentDevice.description" />
 		</div>
 		<div class="mb-3">
 			<label for="deviceTSLAddress" class="form-label">
-				TSL Address
-				<span class="ta-tooltip" data-tip="This is the address used for TSL Client connections.">ⓘ</span>
+				{{ 'TSL Address' | translate }}
+				<span class="ta-tooltip" [attr.data-tip]="'This is the address used for TSL Client connections.' | translate"
+					>ⓘ</span
+				>
 			</label>
 			<input
 				type="number"
@@ -899,46 +943,57 @@
 		<hr class="my-3" />
 		<div class="mb-3">
 			<label for="deviceCameraIP" class="form-label">
-				Camera IP
+				{{ 'Camera IP' | translate }}
 				<span
 					class="ta-tooltip"
-					data-tip="If your camera supports tally natively, use this feature to send tally commands directly to it."
+					[attr.data-tip]="
+						'If your camera supports tally natively, use this feature to send tally commands directly to it.'
+							| translate
+					"
 					>ⓘ</span
 				>
 			</label>
 			<input type="text" class="form-control" id="deviceCameraIP" [(ngModel)]="currentDevice.cameraIP" />
-			<label for="deviceCameraModel" class="form-label mt-2">Camera Model</label>
+			<label for="deviceCameraModel" class="form-label mt-2">{{ 'Camera Model' | translate }}</label>
 			<select class="form-select" id="deviceCameraModel" [(ngModel)]="currentDevice.cameraModel">
-				<option value="">-- Select Model --</option>
+				<option value="">{{ '-- Select Model --' | translate }}</option>
 				<option *ngFor="let cameraModel of socketService.cameraModels" [value]="cameraModel.id">
-					{{ cameraModel.label }}
+					{{ cameraModel.label | translate }}
 				</option>
 			</select>
 		</div>
 		<hr class="my-3" />
 		<div class="mb-3">
-			<b>Linked Busses:</b><br />
+			<b>{{ 'Linked Busses:' | translate }}</b
+			><br />
 			<small>
-				By default busses are unlinked. That means the device will be (for example) in Preview if it is in Preview in
-				<b>any</b> Device Source. By linking, all busses you select here will only be in that bus within Tally Arbiter
-				if it is in Preview across <b>all</b> Device Sources.
+				{{
+					'By default busses are unlinked. That means the device will be (for example) in Preview if it is in Preview in'
+						| translate
+				}}
+				<b>{{ 'any' | translate }}</b>
+				{{
+					'Device Source. By linking, all busses you select here will only be in that bus within Tally Arbiter if it is in Preview across'
+						| translate
+				}}
+				<b>{{ 'all' | translate }}</b> {{ 'Device Sources.' | translate }}
 			</small>
 			<div>
 				<select class="form-select" [(ngModel)]="currentDevice.linkedBusses" multiple="multiple">
-					<option *ngFor="let bus of socketService.busOptions" [value]="bus.id">{{ bus.label }}</option>
+					<option *ngFor="let bus of socketService.busOptions" [value]="bus.id">{{ bus.label | translate }}</option>
 				</select>
 			</div>
 		</div>
 		<ng-container *ngIf="editingDevice">
-			<b>Device Enabled:</b>
+			<b>{{ 'Device Enabled:' | translate }}</b>
 			<div class="mb-3 form-check">
 				<input type="checkbox" class="form-check-input" id="enabled" [(ngModel)]="currentDevice.enabled" />
-				<label class="form-check-label" for="enabled">Enabled</label>
+				<label class="form-check-label" for="enabled">{{ 'Enabled' | translate }}</label>
 			</div>
 		</ng-container>
 		<div class="d-flex justify-content-end">
 			<button class="btn btn-primary" (click)="saveCurrentDevice()">
-				<i class="fas fa-save"></i> {{ editingDevice ? 'Save Changes' : 'Add Device' }}
+				<i class="fas fa-save"></i> {{ (editingDevice ? 'Save Changes' : 'Add Device') | translate }}
 			</button>
 		</div>
 	</div>
@@ -946,7 +1001,7 @@
 
 <ng-template #deviceSourcesModal let-modal>
 	<div class="modal-header">
-		<h4 class="modal-title" id="modal-basic-title">Device Sources: {{ currentDevice.name }}</h4>
+		<h4 class="modal-title" id="modal-basic-title">{{ 'Device Sources:' | translate }} {{ currentDevice.name }}</h4>
 		<button class="btn" (click)="modal.dismiss()"><span>&times;</span></button>
 	</div>
 	<div class="modal-body">
@@ -955,10 +1010,10 @@
 				<table class="table table-hover align-middle">
 					<thead>
 						<tr>
-							<th>Source</th>
-							<th>Address</th>
-							<th>(Bus)</th>
-							<th>Allow Renaming</th>
+							<th>{{ 'Source' | translate }}</th>
+							<th>{{ 'Address' | translate }}</th>
+							<th>{{ '(Bus)' | translate }}</th>
+							<th>{{ 'Allow Renaming' | translate }}</th>
 							<th></th>
 						</tr>
 					</thead>
@@ -972,10 +1027,10 @@
 							<td>{{ deviceSource.rename }}</td>
 							<td>
 								<button class="btn btn-sm btn-secondary mx-1 my-1" (click)="editDeviceSource(deviceSource)">
-									<i class="fas fa-pen"></i> Edit
+									<i class="fas fa-pen"></i> {{ 'Edit' | translate }}
 								</button>
 								<button class="btn btn-sm btn-danger mx-1 my-1" (click)="deleteDeviceSource(deviceSource)">
-									<i class="fas fa-trash"></i> Delete
+									<i class="fas fa-trash"></i> {{ 'Delete' | translate }}
 								</button>
 							</td>
 						</tr>
@@ -983,13 +1038,13 @@
 				</table>
 			</div>
 			<button class="btn btn-success mr-1" (click)="editingDeviceSource = true">
-				<i class="fas fa-plus"></i> Add Source
+				<i class="fas fa-plus"></i> {{ 'Add Source' | translate }}
 			</button>
 		</div>
 		<div *ngIf="editingDeviceSource">
-			<h5>New Device Source</h5>
+			<h5>{{ 'New Device Source' | translate }}</h5>
 			<div class="mb-3">
-				<label for="deviceSource" class="form-label">Source</label>
+				<label for="deviceSource" class="form-label">{{ 'Source' | translate }}</label>
 				<select
 					class="form-select"
 					[(ngModel)]="currentDeviceSource.sourceIdx"
@@ -1001,13 +1056,14 @@
 				</select>
 			</div>
 			<div class="mb-3" *ngIf="socketService.sources[currentDeviceSource.sourceIdx!]">
-				<label for="deviceSource" class="form-label"
-					>Input/Address Number ({{
+				<label for="deviceSource" class="form-label">
+					{{ 'Input/Address Number' | translate }}
+					({{
 						socketService.addresses[socketService.sources[currentDeviceSource.sourceIdx!].id].length > 0
-							? 'select or '
+							? ('select or' | translate) + ' '
 							: ''
-					}}enter manually):</label
-				>
+					}}{{ 'enter manually' | translate }}):
+				</label>
 				<div class="row">
 					<div
 						class="col"
@@ -1025,7 +1081,12 @@
 						</select>
 					</div>
 					<div class="col">
-						<input type="text" class="form-control" [(ngModel)]="currentDeviceSource.address" placeholder="Address" />
+						<input
+							type="text"
+							class="form-control"
+							[(ngModel)]="currentDeviceSource.address"
+							placeholder="{{ 'Address' | translate }}"
+						/>
 					</div>
 				</div>
 			</div>
@@ -1037,7 +1098,7 @@
 						0
 				"
 			>
-				<label for="bus" class="form-label">Bus:</label>
+				<label for="bus" class="form-label">{{ 'Bus:' | translate }}</label>
 				<select class="form-select" [(ngModel)]="currentDeviceSource.bus">
 					<option
 						*ngFor="
@@ -1047,7 +1108,7 @@
 						"
 						[value]="bus.bus"
 					>
-						{{ bus.name }}
+						{{ bus.name | translate }}
 					</option>
 				</select>
 			</div>
@@ -1058,11 +1119,12 @@
 					id="deviceSourceRename"
 					[(ngModel)]="currentDeviceSource.rename"
 				/>
-				<label class="form-check-label" for="deviceSourceRename"> Allow Device Renaming </label>
+				<label class="form-check-label" for="deviceSourceRename"> {{ 'Allow Device Renaming' | translate }} </label>
 			</div>
 			<div class="d-flex justify-content-end">
 				<button class="btn btn-primary" (click)="saveDeviceSource()">
-					<i class="fas fa-save"></i> {{ currentDeviceSource.id !== undefined ? 'Save Changes' : 'Add Device Source' }}
+					<i class="fas fa-save"></i>
+					{{ (currentDeviceSource.id !== undefined ? 'Save Changes' : 'Add Device Source') | translate }}
 				</button>
 			</div>
 		</div>
@@ -1071,7 +1133,7 @@
 
 <ng-template #deviceActionsModal let-modal>
 	<div class="modal-header">
-		<h4 class="modal-title" id="modal-basic-title">Device Actions: {{ currentDevice.name }}</h4>
+		<h4 class="modal-title" id="modal-basic-title">{{ 'Device Actions:' | translate }} {{ currentDevice.name }}</h4>
 		<button class="btn" (click)="modal.dismiss()"><span>&times;</span></button>
 	</div>
 	<div class="modal-body">
@@ -1080,61 +1142,63 @@
 				<table class="table table-hover align-middle">
 					<thead>
 						<tr>
-							<th>Bus</th>
-							<th>On / Off</th>
-							<th>Output Type</th>
+							<th>{{ 'Bus' | translate }}</th>
+							<th>{{ 'On / Off' | translate }}</th>
+							<th>{{ 'Output Type' | translate }}</th>
 							<th></th>
 						</tr>
 					</thead>
 					<tbody>
 						<tr *ngFor="let deviceAction of getDeviceActionsByDeviceId(currentDevice.id)">
-							<td>{{ getBusById(deviceAction.busId)?.label }}</td>
-							<td>{{ deviceAction.active ? 'On' : 'Off' }}</td>
-							<td>{{ getOutputTypeById(deviceAction.outputTypeId)?.label }}</td>
+							<td>{{ getBusById(deviceAction.busId)?.label | translate }}</td>
+							<td>{{ (deviceAction.active ? 'On' : 'Off') | translate }}</td>
+							<td>{{ getOutputTypeById(deviceAction.outputTypeId)?.label | translate }}</td>
 							<td>
 								<button class="btn btn-sm btn-secondary mx-1 my-1" (click)="editDeviceAction(deviceAction)">
-									<i class="fas fa-pen"></i> Edit
+									<i class="fas fa-pen"></i> {{ 'Edit' | translate }}
 								</button>
 								<button
 									class="btn btn-sm btn-secondary mx-1 my-1"
-									title="Create a copy of this action on this device."
+									title="{{ 'Create a copy of this action on this device.' | translate }}"
 									(click)="duplicateDeviceAction(deviceAction)"
 								>
-									<i class="fas fa-copy"></i> Duplicate
+									<i class="fas fa-copy"></i> {{ 'Duplicate' | translate }}
 								</button>
 								<button class="btn btn-sm btn-danger mx-1 my-1" (click)="deleteDeviceAction(deviceAction)">
-									<i class="fas fa-trash"></i> Delete
+									<i class="fas fa-trash"></i> {{ 'Delete' | translate }}
 								</button>
 							</td>
 						</tr>
 					</tbody>
 				</table>
 			</div>
-			<button class="btn btn-success mr-1" (click)="addDeviceAction()"><i class="fas fa-plus"></i> Add Action</button>
+			<button class="btn btn-success mr-1" (click)="addDeviceAction()">
+				<i class="fas fa-plus"></i> {{ 'Add Action' | translate }}
+			</button>
 		</div>
 		<div *ngIf="editingDeviceAction">
-			<h5>New Device Action</h5>
+			<h5>{{ 'New Device Action' | translate }}</h5>
 			<div class="mb-3">
-				<label for="bus" class="form-label">Bus</label>
+				<label for="bus" class="form-label">{{ 'Bus' | translate }}</label>
 				<select class="form-select" [(ngModel)]="currentDeviceAction.busId">
-					<option disabled selected [value]="undefined">-- Select --</option>
-					<option *ngFor="let bus of socketService.busOptions" [value]="bus.id">{{ bus.label }}</option>
+					<option disabled selected [value]="undefined">{{ '-- Select --' | translate }}</option>
+					<option *ngFor="let bus of socketService.busOptions" [value]="bus.id">{{ bus.label | translate }}</option>
 				</select>
 			</div>
 			<div class="mb-3">
-				<label for="bus" class="form-label">Active</label>
+				<label for="bus" class="form-label">{{ 'Active' | translate }}</label>
 				<select class="form-select" [(ngModel)]="currentDeviceAction.active">
-					<option disabled selected [value]="undefined">-- Select --</option>
-					<option [ngValue]="true">On</option>
-					<option [ngValue]="false">Off</option>
+					<option disabled selected [value]="undefined">{{ '-- Select --' | translate }}</option>
+					<option [ngValue]="true">{{ 'On' | translate }}</option>
+					<option [ngValue]="false">{{ 'Off' | translate }}</option>
 				</select>
 			</div>
 			<div class="mb-3">
-				<label for="outputType" class="form-label">Output Type</label>
+				<label for="outputType" class="form-label">{{ 'Output Type' | translate }}</label>
 				<select class="form-select" id="outputType" [(ngModel)]="currentDeviceAction.outputTypeIdx">
-					<option disabled selected [value]="undefined">-- Select --</option>
+					<option disabled selected [value]="undefined">{{ '-- Select --' | translate }}</option>
 					<option *ngFor="let outputType of socketService.outputTypes; index as index" [value]="index">
-						{{ outputType.label }}
+						{{ outputType.label | translate }}
 					</option>
 				</select>
 			</div>
@@ -1145,7 +1209,7 @@
 				>
 					<ng-container [ngSwitch]="field.fieldType">
 						<div class="mb-3" *ngSwitchCase="'text'">
-							<label [for]="field.fieldName" class="form-label">{{ field.fieldLabel }}</label>
+							<label [for]="field.fieldName" class="form-label">{{ field.fieldLabel | translate }}</label>
 							<input
 								type="text"
 								class="form-control"
@@ -1154,7 +1218,7 @@
 							/>
 						</div>
 						<div class="mb-3" *ngSwitchCase="'password'">
-							<label [for]="field.fieldName" class="form-label">{{ field.fieldLabel }}</label>
+							<label [for]="field.fieldName" class="form-label">{{ field.fieldLabel | translate }}</label>
 							<input
 								type="password"
 								autocomplete="new-password"
@@ -1164,7 +1228,7 @@
 							/>
 						</div>
 						<div class="mb-3" *ngSwitchCase="['port', 'number'].includes(field.fieldType) ? field.fieldType : ''">
-							<label [for]="field.fieldName" class="form-label">{{ field.fieldLabel }}</label>
+							<label [for]="field.fieldName" class="form-label">{{ field.fieldLabel | translate }}</label>
 							<input
 								type="number"
 								class="form-control"
@@ -1173,18 +1237,18 @@
 							/>
 						</div>
 						<div class="mb-3" *ngSwitchCase="'dropdown'">
-							<label [for]="field.fieldName" class="form-label">{{ field.fieldLabel }}</label>
+							<label [for]="field.fieldName" class="form-label">{{ field.fieldLabel | translate }}</label>
 							<select
 								class="form-select"
 								[id]="field.fieldName"
 								[(ngModel)]="currentDeviceAction.data[field.fieldName]"
 							>
-								<option disabled selected [value]="undefined">-- Select --</option>
+								<option disabled selected [value]="undefined">{{ '-- Select --' | translate }}</option>
 								<option *ngFor="let option of field.options" [value]="option.id">
-									{{ option.label }}
+									{{ option.label | translate }}
 								</option>
 							</select>
-							<small class="form-text" *ngIf="field.help">{{ field.help }}</small>
+							<small class="form-text" *ngIf="field.help">{{ field.help | translate }}</small>
 						</div>
 						<div class="mb-3 form-check" *ngSwitchCase="'bool'">
 							<input
@@ -1193,7 +1257,7 @@
 								[id]="field.fieldName"
 								[(ngModel)]="currentDeviceAction.data[field.fieldName]"
 							/>
-							<label [for]="field.fieldName" class="form-check-label">{{ field.fieldLabel }}</label>
+							<label [for]="field.fieldName" class="form-check-label">{{ field.fieldLabel | translate }}</label>
 						</div>
 					</ng-container>
 				</ng-container>
@@ -1201,7 +1265,8 @@
 
 			<div class="d-flex justify-content-end">
 				<button class="btn btn-primary" (click)="saveDeviceAction()">
-					<i class="fas fa-save"></i> {{ currentDeviceAction.id !== undefined ? 'Save Changes' : 'Add Action' }}
+					<i class="fas fa-save"></i>
+					{{ (currentDeviceAction.id !== undefined ? 'Save Changes' : 'Add Action') | translate }}
 				</button>
 			</div>
 		</div>
@@ -1210,46 +1275,48 @@
 
 <ng-template #tslClientModal let-modal>
 	<div class="modal-header">
-		<h4 class="modal-title" id="modal-basic-title">{{ editingTSLClient ? 'Edit' : 'Add' }} TSL Client</h4>
+		<h4 class="modal-title" id="modal-basic-title">
+			{{ (editingTSLClient ? 'Edit' : 'Add') | translate }} {{ 'TSL Client' | translate }}
+		</h4>
 		<button class="btn" (click)="modal.dismiss()"><span>&times;</span></button>
 	</div>
 	<div class="modal-body">
 		<ng-container *ngIf="editingTSLClient">
 			<div class="mb-3">
-				<label for="tslClientId" class="form-label">TSL Client Id</label>
+				<label for="tslClientId" class="form-label">{{ 'TSL Client Id' | translate }}</label>
 				<input type="text" id="tslClientId" class="form-control" disabled [ngModel]="currentTSLClient.id" />
 			</div>
 		</ng-container>
 
 		<div class="mb-3">
-			<label for="tslIP" class="form-label">IP address</label>
+			<label for="tslIP" class="form-label">{{ 'IP address' | translate }}</label>
 			<input type="text" class="form-control" id="tslIP" [(ngModel)]="currentTSLClient.ip" />
 		</div>
 		<div class="mb-3">
-			<label for="tslPort" class="form-label">Port</label>
+			<label for="tslPort" class="form-label">{{ 'Port' | translate }}</label>
 			<input type="number" class="form-control" id="tslPort" [(ngModel)]="currentTSLClient.port" />
 		</div>
 		<div class="mb-3">
-			<label for="tslTransport" class="form-label">Transport</label>
+			<label for="tslTransport" class="form-label">{{ 'Transport' | translate }}</label>
 			<select class="form-select" id="tslTransport" [(ngModel)]="currentTSLClient.transport">
-				<option value="tcp">TCP</option>
-				<option value="udp">UDP</option>
+				<option value="tcp">{{ 'TCP' | translate }}</option>
+				<option value="udp">{{ 'UDP' | translate }}</option>
 			</select>
 		</div>
 		<div class="mb-3">
-			<label for="tslProtocol" class="form-label">Protocol</label>
+			<label for="tslProtocol" class="form-label">{{ 'Protocol' | translate }}</label>
 			<select
 				class="form-select"
 				id="tslProtocol"
 				[(ngModel)]="currentTSLClient.protocol"
 				(ngModelChange)="onProtocolChanged($event)"
 			>
-				<option value="3.1">TSL 3.1</option>
-				<option value="5.0">TSL 5.0</option>
+				<option value="3.1">{{ 'TSL 3.1' | translate }}</option>
+				<option value="5.0">{{ 'TSL 5.0' | translate }}</option>
 			</select>
 		</div>
 		<div class="mb-3">
-			<label class="form-label">Protocol Options</label>
+			<label class="form-label">{{ 'Protocol Options' | translate }}</label>
 
 			<!-- TSL 3.1 options -->
 			<ng-container *ngIf="currentTSLClient.protocol === '3.1'">
@@ -1257,43 +1324,43 @@
 					<div class="card-body">
 						<div class="row g-3">
 							<div class="col-md-3">
-								<label for="tsl31Tally1Role" class="form-label">Tally 1</label>
+								<label for="tsl31Tally1Role" class="form-label">{{ 'Tally 1' | translate }}</label>
 								<select class="form-select" id="tsl31Tally1Role" [(ngModel)]="currentTSLClient.protocolOptions.tally1">
-									<option value="off">Off</option>
-									<option value="pvw">PVW</option>
-									<option value="pgm">PGM</option>
+									<option value="off">{{ 'Off' | translate }}</option>
+									<option value="pvw">{{ 'PVW' | translate }}</option>
+									<option value="pgm">{{ 'PGM' | translate }}</option>
 								</select>
 							</div>
 
 							<div class="col-md-3">
-								<label for="tsl31Tally2Role" class="form-label">Tally 2</label>
+								<label for="tsl31Tally2Role" class="form-label">{{ 'Tally 2' | translate }}</label>
 								<select class="form-select" id="tsl31Tally2Role" [(ngModel)]="currentTSLClient.protocolOptions.tally2">
-									<option value="off">Off</option>
-									<option value="pvw">PVW</option>
-									<option value="pgm">PGM</option>
+									<option value="off">{{ 'Off' | translate }}</option>
+									<option value="pvw">{{ 'PVW' | translate }}</option>
+									<option value="pgm">{{ 'PGM' | translate }}</option>
 								</select>
 							</div>
 
 							<div class="col-md-3">
-								<label for="tsl31Tally3Role" class="form-label">Tally 3</label>
+								<label for="tsl31Tally3Role" class="form-label">{{ 'Tally 3' | translate }}</label>
 								<select class="form-select" id="tsl31Tally3Role" [(ngModel)]="currentTSLClient.protocolOptions.tally3">
-									<option value="off">Off</option>
-									<option value="pvw">PVW</option>
-									<option value="pgm">PGM</option>
+									<option value="off">{{ 'Off' | translate }}</option>
+									<option value="pvw">{{ 'PVW' | translate }}</option>
+									<option value="pgm">{{ 'PGM' | translate }}</option>
 								</select>
 							</div>
 
 							<div class="col-md-3">
-								<label for="tsl31Tally4Role" class="form-label">Tally 4</label>
+								<label for="tsl31Tally4Role" class="form-label">{{ 'Tally 4' | translate }}</label>
 								<select class="form-select" id="tsl31Tally4Role" [(ngModel)]="currentTSLClient.protocolOptions.tally4">
-									<option value="off">Off</option>
-									<option value="pvw">PVW</option>
-									<option value="pgm">PGM</option>
+									<option value="off">{{ 'Off' | translate }}</option>
+									<option value="pvw">{{ 'PVW' | translate }}</option>
+									<option value="pgm">{{ 'PGM' | translate }}</option>
 								</select>
 							</div>
 
 							<div class="col-md-6">
-								<label for="tsl31Brightness" class="form-label">Brightness</label>
+								<label for="tsl31Brightness" class="form-label">{{ 'Brightness' | translate }}</label>
 								<select
 									class="form-select"
 									id="tsl31Brightness"
@@ -1308,8 +1375,10 @@
 						</div>
 
 						<div class="form-text mt-2">
-							Map PVW/PGM state to the four TSL 3.1 tally bits. Defaults match the current behavior (Tally 1 = PVW,
-							Tally 2 = PGM).
+							{{
+								'Map PVW/PGM state to the four TSL 3.1 tally bits. Defaults match the current behavior (Tally 1 = PVW, Tally 2 = PGM).'
+									| translate
+							}}
 						</div>
 					</div>
 				</div>
@@ -1321,46 +1390,46 @@
 					<div class="card-body">
 						<div class="row g-3">
 							<div class="col-md-4">
-								<label for="tsl5LeftTallyRole" class="form-label">Left Tally</label>
+								<label for="tsl5LeftTallyRole" class="form-label">{{ 'Left Tally' | translate }}</label>
 								<select
 									class="form-select"
 									id="tsl5LeftTallyRole"
 									[(ngModel)]="currentTSLClient.protocolOptions.lh_tally"
 								>
-									<option value="off">Off</option>
-									<option value="pgm">PGM</option>
-									<option value="pvw">PVW</option>
+									<option value="off">{{ 'Off' | translate }}</option>
+									<option value="pgm">{{ 'PGM' | translate }}</option>
+									<option value="pvw">{{ 'PVW' | translate }}</option>
 								</select>
 							</div>
 
 							<div class="col-md-4">
-								<label for="tsl5RightTallyRole" class="form-label">Right Tally</label>
+								<label for="tsl5RightTallyRole" class="form-label">{{ 'Right Tally' | translate }}</label>
 								<select
 									class="form-select"
 									id="tsl5RightTallyRole"
 									[(ngModel)]="currentTSLClient.protocolOptions.rh_tally"
 								>
-									<option value="off">Off</option>
-									<option value="pgm">PGM</option>
-									<option value="pvw">PVW</option>
+									<option value="off">{{ 'Off' | translate }}</option>
+									<option value="pgm">{{ 'PGM' | translate }}</option>
+									<option value="pvw">{{ 'PVW' | translate }}</option>
 								</select>
 							</div>
 
 							<div class="col-md-4">
-								<label for="tsl5TextTallyRole" class="form-label">Text Tally</label>
+								<label for="tsl5TextTallyRole" class="form-label">{{ 'Text Tally' | translate }}</label>
 								<select
 									class="form-select"
 									id="tsl5TextTallyRole"
 									[(ngModel)]="currentTSLClient.protocolOptions.text_tally"
 								>
-									<option value="off">Off</option>
-									<option value="pgm">PGM</option>
-									<option value="pvw">PVW</option>
+									<option value="off">{{ 'Off' | translate }}</option>
+									<option value="pgm">{{ 'PGM' | translate }}</option>
+									<option value="pvw">{{ 'PVW' | translate }}</option>
 								</select>
 							</div>
 
 							<div class="col-md-6">
-								<label for="tsl5Brightness" class="form-label">Brightness</label>
+								<label for="tsl5Brightness" class="form-label">{{ 'Brightness' | translate }}</label>
 								<select
 									class="form-select"
 									id="tsl5Brightness"
@@ -1374,17 +1443,19 @@
 							</div>
 
 							<div class="col-md-6">
-								<label for="tsl5Sequence" class="form-label">DLE/STX sequence</label>
+								<label for="tsl5Sequence" class="form-label">{{ 'DLE/STX sequence' | translate }}</label>
 								<select class="form-select" id="tsl5Sequence" [(ngModel)]="currentTSLClient.protocolOptions.sequence">
-									<option value="ON">On</option>
-									<option value="OFF">Off</option>
+									<option value="ON">{{ 'On' | translate }}</option>
+									<option value="OFF">{{ 'Off' | translate }}</option>
 								</select>
 							</div>
 						</div>
 
 						<div class="form-text mt-2">
-							Tally roles map Tally Arbiter state to TSL 5.0 regions. Example: if device is in PVW and Left Tally is set
-							to PVW, the left tally will illuminate.
+							{{
+								'Tally roles map Tally Arbiter state to TSL 5.0 regions. Example: if device is in PVW and Left Tally is set to PVW, the left tally will illuminate.'
+									| translate
+							}}
 						</div>
 					</div>
 				</div>
@@ -1392,7 +1463,7 @@
 		</div>
 		<div class="d-flex justify-content-end">
 			<button class="btn btn-primary" (click)="saveCurrentTSLClient()">
-				<i class="fas fa-save"></i> {{ editingTSLClient ? 'Save Changes' : 'Add TSL Client' }}
+				<i class="fas fa-save"></i> {{ (editingTSLClient ? 'Save Changes' : 'Add TSL Client') | translate }}
 			</button>
 		</div>
 	</div>
@@ -1400,36 +1471,38 @@
 
 <ng-template #busOptionModal let-modal>
 	<div class="modal-header">
-		<h4 class="modal-title" id="modal-basic-title">{{ editingBusOption ? 'Edit' : 'Add' }} Bus Option</h4>
+		<h4 class="modal-title" id="modal-basic-title">
+			{{ (editingBusOption ? 'Edit' : 'Add') | translate }} {{ 'Bus Option' | translate }}
+		</h4>
 		<button class="btn" (click)="modal.dismiss()"><span>&times;</span></button>
 	</div>
 	<div class="modal-body">
 		<ng-container *ngIf="editingBusOption">
 			<div class="mb-3">
-				<label for="busId" class="form-label">Bus Id</label>
+				<label for="busId" class="form-label">{{ 'Bus Id' | translate }}</label>
 				<input type="text" id="busId" class="form-control" disabled [ngModel]="currentBusOption.id" />
 			</div>
 		</ng-container>
 
 		<div class="mb-3">
-			<label for="busLabel" class="form-label">Label</label>
+			<label for="busLabel" class="form-label">{{ 'Label' | translate }}</label>
 			<input type="text" class="form-control" id="busLabel" disabled [(ngModel)]="currentBusOption.label" />
 		</div>
 		<div class="mb-3">
-			<label for="busType" class="form-label">Type</label>
+			<label for="busType" class="form-label">{{ 'Type' | translate }}</label>
 			<input type="text" class="form-control" id="busType" disabled [(ngModel)]="currentBusOption.type" />
 		</div>
 		<div class="mb-3">
-			<label for="busColor" class="form-label">Color</label>
+			<label for="busColor" class="form-label">{{ 'Color' | translate }}</label>
 			<input type="color" class="form-control color-input" id="busColor" [(ngModel)]="currentBusOption.color" />
 		</div>
 		<div class="mb-3">
 			<input type="checkbox" class="form-check-input" id="busVisible" [(ngModel)]="currentBusOption.visible" />
-			<label class="form-check-label" for="busVisible">Visible in UI</label>
+			<label class="form-check-label" for="busVisible">{{ 'Visible in UI' | translate }}</label>
 		</div>
 		<div class="d-flex justify-content-end">
 			<button class="btn btn-primary" (click)="saveCurrentBusOption()">
-				<i class="fas fa-save"></i> {{ editingBusOption ? 'Save Changes' : 'Add Bus Option' }}
+				<i class="fas fa-save"></i> {{ (editingBusOption ? 'Save Changes' : 'Add Bus Option') | translate }}
 			</button>
 		</div>
 	</div>
@@ -1437,12 +1510,14 @@
 
 <ng-template #userModal let-modal>
 	<div class="modal-header">
-		<h4 class="modal-title" id="modal-basic-title">{{ editingUser ? 'Edit' : 'Add' }} User</h4>
+		<h4 class="modal-title" id="modal-basic-title">
+			{{ (editingUser ? 'Edit' : 'Add') | translate }} {{ 'User' | translate }}
+		</h4>
 		<button class="btn" (click)="modal.dismiss()"><span>&times;</span></button>
 	</div>
 	<div class="modal-body">
 		<div class="mb-3">
-			<label for="userUsername" class="form-label">Username</label>
+			<label for="userUsername" class="form-label">{{ 'Username' | translate }}</label>
 			<input
 				required
 				type="text"
@@ -1453,7 +1528,7 @@
 			/>
 		</div>
 		<div class="mb-3">
-			<label for="userRoles" class="form-label">Role</label>
+			<label for="userRoles" class="form-label">{{ 'Role' | translate }}</label>
 			<select
 				id="userRoles"
 				class="form-select"
@@ -1465,10 +1540,10 @@
 					{{ role }}
 				</option>
 			</select>
-			<small class="form-text">Use Ctrl to select multiple items.</small>
+			<small class="form-text">{{ 'Use Ctrl to select multiple items.' | translate }}</small>
 		</div>
 		<div class="mb-3" *ngIf="!editingUser">
-			<label for="userPassword" class="form-label">Password</label>
+			<label for="userPassword" class="form-label">{{ 'Password' | translate }}</label>
 			<input
 				required
 				type="password"
@@ -1477,14 +1552,16 @@
 				autocomplete="new-password"
 				[(ngModel)]="currentUser.password"
 			/>
-			<small class="form-text">At least {{ minPasswordLength }} characters.</small>
+			<small class="form-text">
+				{{ 'At least {{count}} characters.' | translate: undefined : { count: minPasswordLength } }}
+			</small>
 			<div class="text-danger mt-1" *ngIf="currentUser.password && newUserPasswordError">
-				{{ newUserPasswordError }}
+				{{ newUserPasswordError | translate }}
 			</div>
 		</div>
 		<div class="d-flex justify-content-end">
 			<button class="btn btn-primary" (click)="saveCurrentUser()" [disabled]="newUserPasswordError !== ''">
-				<i class="fas fa-save"></i> {{ editingUser ? 'Save Changes' : 'Add User' }}
+				<i class="fas fa-save"></i> {{ (editingUser ? 'Save Changes' : 'Add User') | translate }}
 			</button>
 		</div>
 	</div>
@@ -1492,32 +1569,35 @@
 
 <ng-template #cloudDestinationModal let-modal>
 	<div class="modal-header">
-		<h4 class="modal-title" id="modal-basic-title">{{ editingSource ? 'Edit' : 'Add' }} Cloud Destination</h4>
+		<h4 class="modal-title" id="modal-basic-title">
+			{{ (editingSource ? 'Edit' : 'Add') | translate }} {{ 'Cloud Destination' | translate }}
+		</h4>
 		<button class="btn" (click)="modal.dismiss()"><span>&times;</span></button>
 	</div>
 	<div class="modal-body">
 		<ng-container *ngIf="editingCloudDestination">
 			<div class="mb-3">
-				<label for="cloudId" class="form-label">Cloud Destination Id</label>
+				<label for="cloudId" class="form-label">{{ 'Cloud Destination Id' | translate }}</label>
 				<input type="text" id="cloudId" class="form-control" disabled [ngModel]="currentCloudDestination.id" />
 			</div>
 		</ng-container>
 
 		<div class="mb-3">
-			<label for="cloudIP" class="form-label">Host</label>
+			<label for="cloudIP" class="form-label">{{ 'Host' | translate }}</label>
 			<input type="text" class="form-control" id="cloudHost" [(ngModel)]="currentCloudDestination.host" />
 		</div>
 		<div class="mb-3">
-			<label for="cloudPort" class="form-label">Port</label>
+			<label for="cloudPort" class="form-label">{{ 'Port' | translate }}</label>
 			<input type="number" class="form-control" id="cloudPort" [(ngModel)]="currentCloudDestination.port" />
 		</div>
 		<div class="mb-3">
-			<label for="cloudKey" class="form-label">Key</label>
+			<label for="cloudKey" class="form-label">{{ 'Key' | translate }}</label>
 			<input type="text" class="form-control" id="cloudKey" [(ngModel)]="currentCloudDestination.key" />
 		</div>
 		<div class="d-flex justify-content-end">
 			<button class="btn btn-primary" (click)="saveCurrentCloudDestination()">
-				<i class="fas fa-save"></i> {{ editingCloudDestination ? 'Save Changes' : 'Add Cloud Destination' }}
+				<i class="fas fa-save"></i>
+				{{ (editingCloudDestination ? 'Save Changes' : 'Add Cloud Destination') | translate }}
 			</button>
 		</div>
 	</div>
@@ -1525,16 +1605,18 @@
 
 <ng-template #cloudKeyModal let-modal>
 	<div class="modal-header">
-		<h4 class="modal-title" id="modal-basic-title">Add Cloud Key</h4>
+		<h4 class="modal-title" id="modal-basic-title">{{ 'Add Cloud Key' | translate }}</h4>
 		<button class="btn" (click)="modal.dismiss()"><span>&times;</span></button>
 	</div>
 	<div class="modal-body">
 		<div class="mb-3">
-			<label for="key" class="form-label">Key</label>
+			<label for="key" class="form-label">{{ 'Key' | translate }}</label>
 			<input type="text" class="form-control" id="key" [(ngModel)]="newCloudKey" />
 		</div>
 		<div class="d-flex justify-content-end">
-			<button class="btn btn-primary" (click)="saveCloudKey()"><i class="fas fa-save"></i> Add Cloud Key</button>
+			<button class="btn btn-primary" (click)="saveCloudKey()">
+				<i class="fas fa-save"></i> {{ 'Add Cloud Key' | translate }}
+			</button>
 		</div>
 	</div>
 </ng-template>

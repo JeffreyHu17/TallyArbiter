@@ -17,7 +17,7 @@
 				[class.producer]="message.type == 'producer'"
 			>
 				<b *ngIf="message.type !== 'server'">{{ message.type | titlecase }}<br /></b>
-				<span>{{ message.text }}</span>
+				<span>{{ message.type === 'server' ? (message.text | translate) : message.text }}</span>
 				<div class="d-flex justify-content-end text-muted">
 					<small class="time">{{ message.date | date: 'shortTime' }}</small>
 				</div>
@@ -28,7 +28,7 @@
 		<input
 			type="text"
 			class="form-control"
-			placeholder="Type a message"
+			placeholder="{{ 'Type a message' | translate }}"
 			(keydown.enter)="sendMessage()"
 			[(ngModel)]="message"
 		/>

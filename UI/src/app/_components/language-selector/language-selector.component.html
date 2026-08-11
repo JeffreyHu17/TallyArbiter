@@ -1,0 +1,10 @@
+<button
+	type="button"
+	class="btn btn-outline-light language-toggle"
+	(click)="i18n.toggleLocale()"
+	[attr.aria-label]="'Switch language' | translate"
+	[title]="'Switch language' | translate"
+>
+	<i class="fa-solid fa-language" aria-hidden="true"></i>
+	<span>{{ i18n.locale === 'zh-CN' ? 'EN' : '中文' }}</span>
+</button>

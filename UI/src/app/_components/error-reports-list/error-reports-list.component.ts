@@ -7,11 +7,12 @@ import { SocketService } from 'src/app/_services/socket.service'
 import { ErrorReportsListElement } from 'src/app/_models/ErrorReportsListElement'
 import { NavbarVisibilityService } from 'src/app/_services/navbar-visibility.service'
 import { LocationBackService } from 'src/app/_services/locationBack.service'
+import { TranslatePipe } from 'src/app/_pipes/translate.pipe'
 
 @Component({
 	selector: 'app-error-reports-list',
 	standalone: true,
-	imports: [CommonModule, FormsModule],
+	imports: [CommonModule, FormsModule, TranslatePipe],
 	templateUrl: './error-reports-list.component.html',
 	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrls: ['./error-reports-list.component.scss'],

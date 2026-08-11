@@ -10,11 +10,15 @@ import { LocationBackService } from 'src/app/_services/locationBack.service'
 import { DarkModeService } from './_services/darkmode.service'
 import { AuthService } from './_services/auth.service'
 import { ThemeSelectorComponent } from './_components/theme-selector/theme-selector.component'
+import { LanguageSelectorComponent } from './_components/language-selector/language-selector.component'
+import { TranslatePipe } from './_pipes/translate.pipe'
+import { I18nService } from './_services/i18n.service'
+import { configureConfirmableTranslations } from './_decorators/confirmable.decorator'
 
 @Component({
 	selector: 'app-root',
 	standalone: true,
-	imports: [CommonModule, RouterModule, ThemeSelectorComponent],
+	imports: [CommonModule, RouterModule, ThemeSelectorComponent, LanguageSelectorComponent, TranslatePipe],
 	templateUrl: './app.component.html',
 	styleUrls: ['./app.component.scss'],
 	changeDetection: ChangeDetectionStrategy.Eager,
@@ -37,8 +41,10 @@ export class AppComponent {
 		private locationBackService: LocationBackService,
 		public darkModeService: DarkModeService,
 		public authService: AuthService,
+		public i18n: I18nService,
 	) {
 		wakeLockService.init()
 		darkModeService.init()
+		configureConfirmableTranslations((key) => i18n.translate(key))
 	}
 }

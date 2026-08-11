@@ -36,6 +36,8 @@ import { AuthService } from 'src/app/_services/auth.service'
 import { JsonEditorComponent, JsonEditorOptions } from 'ang-jsoneditor'
 import { default as configSchema } from 'src/app/_schemas/configSchema'
 import { MIN_PASSWORD_LENGTH } from '../../../../../src/_helpers/passwordPolicy'
+import { TranslatePipe } from 'src/app/_pipes/translate.pipe'
+import { I18nService } from 'src/app/_services/i18n.service'
 
 const globalSwalOptions = {
 	confirmButtonColor: '#2a70c7',
@@ -66,7 +68,7 @@ type LogLevel = { title: string; id: string }
 @Component({
 	selector: 'app-settings',
 	standalone: true,
-	imports: [CommonModule, FormsModule, NgbNavModule, JsonEditorComponent, RequireRoleDirective],
+	imports: [CommonModule, FormsModule, NgbNavModule, JsonEditorComponent, RequireRoleDirective, TranslatePipe],
 	templateUrl: './settings.component.html',
 	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrls: ['./settings.component.scss'],
@@ -183,6 +185,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
 		public socketService: SocketService,
 		private router: Router,
 		public authService: AuthService,
+		private i18n: I18nService,
 	) {
 		this.socketService.joinAdmins()
 		this.subscriptions.push(this.socketService.closeModals.subscribe(() => this.modalService.dismissAll()))
@@ -218,8 +221,44 @@ export class SettingsComponent implements OnInit, OnDestroy {
 			this.socketService.socket.on('config', this.handleConfigReceived)
 			this.socketService.socket.emit('get_unread_error_reports')
 			this.socketService.socket.emit('get_config')
-			this.jsonEditorOptions.schema = configSchema
+			this.subscriptions.push(this.i18n.locale$.subscribe(() => this.setLocalizedConfigSchema()))
 		}
+	}
+
+	private setLocalizedConfigSchema(): void {
+		const options = new JsonEditorOptions()
+		options.schema = this.localizeSchema(configSchema)
+		this.jsonEditorOptions = options
+	}
+
+	private localizeSchema(value: any): any {
+		if (Array.isArray(value)) return value.map((entry) => this.localizeSchema(entry))
+		if (value === null || typeof value !== 'object') return value
+
+		return Object.fromEntries(
+			Object.entries(value).map(([key, entry]) => [
+				key,
+				(key === 'title' || key === 'description') && typeof entry === 'string'
+					? this.i18n.translate(entry)
+					: this.localizeSchema(entry),
+			]),
+		)
+	}
+
+	private fireAlert(options: SweetAlertOptions) {
+		return Swal.fire({
+			...options,
+			title: typeof options.title === 'string' ? this.i18n.translate(options.title) : options.title,
+			text: typeof options.text === 'string' ? this.i18n.translate(options.text) : options.text,
+			confirmButtonText:
+				typeof options.confirmButtonText === 'string'
+					? this.i18n.translate(options.confirmButtonText)
+					: this.i18n.translate('OK'),
+			cancelButtonText:
+				typeof options.cancelButtonText === 'string'
+					? this.i18n.translate(options.cancelButtonText)
+					: this.i18n.translate('Cancel'),
+		})
 	}
 
 	public navChanged(event: any) {
@@ -297,7 +336,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
 			this.currentDeviceSource.sourceIdx === -1 ||
 			!this.socketService.sources[this.currentDeviceSource.sourceIdx]
 		) {
-			Swal.fire({
+			this.fireAlert({
 				icon: 'error',
 				text: 'Please select a source!',
 				title: 'Error',
@@ -363,7 +402,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
 			this.currentDeviceAction.outputTypeIdx === -1 ||
 			!this.socketService.outputTypes[this.currentDeviceAction.outputTypeIdx]
 		) {
-			Swal.fire({
+			this.fireAlert({
 				icon: 'error',
 				text: 'Please select an output type!',
 				title: 'Error',
@@ -412,7 +451,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
 	public async deleteDevice(device: Device) {
 		let listenerCount = this.socketService.listenerClients.filter((l) => l.deviceId == device.id).length
 		if (listenerCount > 0) {
-			let result = await Swal.fire({
+			let result = await this.fireAlert({
 				title: 'Confirmation',
 				text: 'There are listeners connected to this device. Delete anyway?',
 				showCancelButton: true,
@@ -448,7 +487,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
 	}
 
 	private onDeviceDuplicated() {
-		Swal.fire({
+		this.fireAlert({
 			icon: 'success',
 			title: 'Device duplicated',
 			text: 'Its sources and actions were copied too. The copy is disabled and has no TSL address until you edit it.',
@@ -652,7 +691,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
 			this.currentSource.name === undefined ||
 			this.currentSource.name.toString().trim().length === 0
 		) {
-			Swal.fire({
+			this.fireAlert({
 				icon: 'error',
 				text: 'The Source needs a name!',
 				title: 'Error',
@@ -662,7 +701,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
 		}
 		const sourceTypeIdx = this.currentSourceSelectedTypeIdx
 		if (sourceTypeIdx === undefined || sourceTypeIdx === -1 || !this.socketService.sourceTypes[sourceTypeIdx]) {
-			Swal.fire({
+			this.fireAlert({
 				icon: 'error',
 				text: 'Please select a source type!',
 				title: 'Error',
@@ -677,7 +716,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
 					this.currentSource.data[field.fieldName] === undefined ||
 					this.currentSource.data[field.fieldName].toString().trim().length === 0
 				) {
-					Swal.fire({
+					this.fireAlert({
 						icon: 'error',
 						text: 'Not all fields filled out!',
 						title: 'Error',
@@ -688,7 +727,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
 			}
 			if (field.fieldType == 'port') {
 				if (this.portInUse(this.currentSource.data[field.fieldName], this.currentSource.id)) {
-					Swal.fire({
+					this.fireAlert({
 						icon: 'error',
 						text: 'This port is already in use. Please pick another!',
 						title: 'Error',
@@ -1413,9 +1452,9 @@ export class SettingsComponent implements OnInit, OnDestroy {
 
 	public fixConfigWarning(warning: { path: string; message: string; fix: () => void }) {
 		warning.fix()
-		Swal.fire({
+		this.fireAlert({
 			title: 'Fixed!',
-			text: `Applied default value for ${warning.path}`,
+			text: this.i18n.translate('Applied default value for {{path}}', undefined, { path: warning.path }),
 			icon: 'success',
 			timer: 2000,
 			showConfirmButton: false,
@@ -1480,13 +1519,14 @@ export class SettingsComponent implements OnInit, OnDestroy {
 			this.configUpdated(newConfig)
 
 			// Show summary of changes
-			let summaryHtml = `<div style="text-align: left;"><p><strong>Applied ${changes.length} fixes:</strong></p><ul style="margin-top: 10px; max-height: 400px; overflow-y: auto;">`
+			const summaryTitle = this.i18n.translate('Applied {{count}} fixes:', undefined, { count: changes.length })
+			let summaryHtml = `<div style="text-align: left;"><p><strong>${summaryTitle}</strong></p><ul style="margin-top: 10px; max-height: 400px; overflow-y: auto;">`
 			for (const change of changes) {
 				summaryHtml += `<li style="margin-bottom: 5px;"><strong>${change.path}</strong>: <code>${change.value}</code></li>`
 			}
 			summaryHtml += '</ul></div>'
 
-			Swal.fire({
+			this.fireAlert({
 				title: 'All Fixed!',
 				html: summaryHtml,
 				icon: 'success',
@@ -1502,7 +1542,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
 		console.log(this.updatedConfig)
 		this.config = this.updatedConfig
 		this.socketService.socket.once('error', (message: string) => {
-			alert(message)
+			alert(this.i18n.translate(message))
 		})
 		this.socketService.socket.emit('set_config', this.config)
 	}
@@ -1512,7 +1552,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
 		console.log(this.updatedRawConfig)
 		this.config = JSON.parse(this.updatedRawConfig)
 		this.socketService.socket.once('error', (message: string) => {
-			alert(message)
+			alert(this.i18n.translate(message))
 		})
 		this.socketService.socket.emit('set_config', this.config)
 	}

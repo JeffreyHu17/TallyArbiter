@@ -6,11 +6,12 @@ import { Subscription } from 'rxjs'
 import { BusOption } from 'src/app/_models/BusOption'
 import { SocketService } from 'src/app/_services/socket.service'
 import { ChatComponent } from '../chat/chat.component'
+import { TranslatePipe } from 'src/app/_pipes/translate.pipe'
 
 @Component({
 	selector: 'app-tally',
 	standalone: true,
-	imports: [CommonModule, FormsModule, ChatComponent],
+	imports: [CommonModule, FormsModule, ChatComponent, TranslatePipe],
 	templateUrl: './tally.component.html',
 	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrls: ['./tally.component.scss'],

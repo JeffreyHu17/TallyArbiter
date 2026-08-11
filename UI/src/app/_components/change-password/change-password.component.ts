@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms'
 import { ActivatedRoute, Router } from '@angular/router'
 import { AuthService, ChangePasswordResponse } from 'src/app/_services/auth.service'
 import { MIN_PASSWORD_LENGTH } from '../../../../../src/_helpers/passwordPolicy'
+import { TranslatePipe } from 'src/app/_pipes/translate.pipe'
 
 @Component({
 	selector: 'app-change-password',
 	standalone: true,
-	imports: [CommonModule, FormsModule],
+	imports: [CommonModule, FormsModule, TranslatePipe],
 	templateUrl: './change-password.component.html',
 	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrls: ['./change-password.component.scss'],

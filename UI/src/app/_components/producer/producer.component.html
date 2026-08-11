@@ -1,17 +1,19 @@
 <div class="container pt-3">
 	<div class="row">
 		<div class="col-md-6 col-xs-12">
-			<h3>Devices</h3>
-			<span class="text-muted mt-3" *ngIf="socketService.devices.length == 0">No devices configured.</span>
+			<h3>{{ 'Devices' | translate }}</h3>
+			<span class="text-muted mt-3" *ngIf="socketService.devices.length == 0">{{
+				'No devices configured.' | translate
+			}}</span>
 			<div class="table-responsive">
-				<table class="table table-hover" *ngIf="socketService.devices.length > 0">
+				<table class="table table-hover producer-table" *ngIf="socketService.devices.length > 0">
 					<thead>
 						<tr>
-							<th *ngFor="let bus of socketService.busOptions">{{ bus.label }}</th>
-							<th>Name</th>
+							<th *ngFor="let bus of socketService.busOptions">{{ bus.label | translate }}</th>
+							<th>{{ 'Name' | translate }}</th>
 							<th></th>
-							<th>Description</th>
-							<th>Active Listeners</th>
+							<th>{{ 'Description' | translate }}</th>
+							<th>{{ 'Active Listeners' | translate }}</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -33,17 +35,19 @@
 				</table>
 			</div>
 			<hr class="my-3" />
-			<h3>Clients</h3>
-			<span class="text-muted mt-3" *ngIf="socketService.listenerClients.length == 0">No clients connected.</span>
+			<h3>{{ 'Clients' | translate }}</h3>
+			<span class="text-muted mt-3" *ngIf="socketService.listenerClients.length == 0">{{
+				'No clients connected.' | translate
+			}}</span>
 			<div class="table-responsive">
 				<table class="table table-hover" *ngIf="socketService.listenerClients.length > 0">
 					<thead>
 						<tr>
 							<th></th>
-							<th>IP</th>
-							<th>Type</th>
+							<th>{{ 'IP' | translate }}</th>
+							<th>{{ 'Type' | translate }}</th>
 							<th></th>
-							<th>Device</th>
+							<th>{{ 'Device' | translate }}</th>
 							<th></th>
 						</tr>
 					</thead>
@@ -63,7 +67,7 @@
 									class="btn btn-outline-dark"
 									(click)="socketService.flashListener(listenerClient)"
 								>
-									Flash
+									{{ 'Flash' | translate }}
 								</button>
 							</td>
 						</tr>
@@ -73,7 +77,7 @@
 			<hr class="my-3" />
 		</div>
 		<div class="col-md-6 col-xs-12 chat my-3" *ngIf="socketService.chatEnabled">
-			<h3>Chat</h3>
+			<h3>{{ 'Chat' | translate }}</h3>
 			<app-chat type="producer" class="p-3"></app-chat>
 		</div>
 	</div>

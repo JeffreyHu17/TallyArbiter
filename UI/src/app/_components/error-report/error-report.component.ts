@@ -15,11 +15,12 @@ import { Confirmable } from 'src/app/_decorators/confirmable.decorator'
 import { NavbarVisibilityService } from 'src/app/_services/navbar-visibility.service'
 import { LocationBackService } from 'src/app/_services/locationBack.service'
 import { versions } from 'src/environments/versions'
+import { TranslatePipe } from 'src/app/_pipes/translate.pipe'
 
 @Component({
 	selector: 'app-error-report',
 	standalone: true,
-	imports: [CommonModule],
+	imports: [CommonModule, TranslatePipe],
 	templateUrl: './error-report.component.html',
 	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrls: ['./error-report.component.scss'],

@@ -10,7 +10,7 @@
 					(change)="selectDevice($event)"
 					*ngIf="socketService.devices.length > 0"
 				>
-					<option disabled selected>-- Select a device --</option>
+					<option disabled selected>{{ '-- Select a device --' | translate }}</option>
 					<option [value]="device.id" *ngFor="let device of socketService.devices">{{ device.name }}</option>
 				</select>
 			</div>
@@ -25,12 +25,12 @@
 						id="enableChatOptionsInput"
 						[(ngModel)]="enableChatOptions"
 					/>
-					<label class="form-check-label" for="enableChatOptionsInput"> Enable Chat </label>
+					<label class="form-check-label" for="enableChatOptionsInput"> {{ 'Enable Chat' | translate }} </label>
 				</div>
 			</div>
 		</div>
 		<h2 class="lead mt-5" *ngIf="socketService.devices.length == 0">
-			No devices are available for tally monitoring at this time.
+			{{ 'No devices are available for tally monitoring at this time.' | translate }}
 		</h2>
 	</div>
 

@@ -28,6 +28,7 @@ import { DeviceTallyData } from '../_models/TallyData'
 import { Addresses } from '../_models/Addresses'
 import { DeviceState } from '../_models/DeviceState'
 import { User } from '../_models/User'
+import { I18nService } from './i18n.service'
 
 @Injectable({
 	providedIn: 'root',
@@ -93,7 +94,10 @@ export class SocketService {
 	public deviceStateChanged = new Subject<DeviceState[]>()
 	public deviceDuplicated = new Subject<void>()
 
-	constructor(private connLostSnackbar: connLostSnackbarService) {
+	constructor(
+		private connLostSnackbar: connLostSnackbarService,
+		private i18n: I18nService,
+	) {
 		this.socket = io()
 
 		this.socket.on('error', (message: string) => {
@@ -354,7 +358,7 @@ export class SocketService {
 					this.socket.emit('cloud_clients')
 					break
 				case 'cloud-client-not-removed':
-					alert(response.error)
+					alert(this.i18n.translate(response.error))
 					this.closeModals.next()
 					break
 				case 'user-added-successfully':
@@ -365,10 +369,10 @@ export class SocketService {
 					this.socket.emit('default_password_users')
 					break
 				case 'error':
-					alert('Unexpected Error Occurred: ' + response.error)
+					alert(this.i18n.translate('Unexpected Error Occurred: {{error}}', undefined, { error: response.error }))
 					break
 				default:
-					alert(response.result)
+					alert(this.i18n.translate(response.result))
 					break
 			}
 		})

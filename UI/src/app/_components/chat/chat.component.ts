@@ -3,11 +3,12 @@ import { Component, ElementRef, Input, OnDestroy, ViewChild, ChangeDetectionStra
 import { FormsModule } from '@angular/forms'
 import { Subscription } from 'rxjs'
 import { SocketService } from 'src/app/_services/socket.service'
+import { TranslatePipe } from 'src/app/_pipes/translate.pipe'
 
 @Component({
 	selector: 'app-chat',
 	standalone: true,
-	imports: [CommonModule, FormsModule],
+	imports: [CommonModule, FormsModule, TranslatePipe],
 	templateUrl: './chat.component.html',
 	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrls: ['./chat.component.scss'],

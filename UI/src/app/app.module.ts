@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core'
+import { inject, NgModule, provideAppInitializer } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { BrowserModule } from '@angular/platform-browser'
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
@@ -21,6 +21,7 @@ import { ThemeSelectorComponent } from './_components/theme-selector/theme-selec
 import { ErrorReportComponent } from './_components/error-report/error-report.component'
 import { ErrorReportsListComponent } from './_components/error-reports-list/error-reports-list.component'
 import { RequireRoleDirective } from './_directives/requireRole'
+import { I18nService } from './_services/i18n.service'
 
 @NgModule({
 	declarations: [],
@@ -51,7 +52,7 @@ import { RequireRoleDirective } from './_directives/requireRole'
 			registrationStrategy: 'registerWhenStable:30000',
 		}),
 	],
-	providers: [],
+	providers: [provideAppInitializer(() => inject(I18nService).initialize())],
 	bootstrap: [AppComponent],
 })
 export class AppModule {}

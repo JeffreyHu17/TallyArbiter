@@ -3,11 +3,12 @@ import { Component, ChangeDetectionStrategy } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { QrCodeModule } from 'ng-qrcode'
 import { SocketService } from 'src/app/_services/socket.service'
+import { TranslatePipe } from 'src/app/_pipes/translate.pipe'
 
 @Component({
 	selector: 'app-home',
 	standalone: true,
-	imports: [CommonModule, FormsModule, QrCodeModule],
+	imports: [CommonModule, FormsModule, QrCodeModule, TranslatePipe],
 	templateUrl: './home.component.html',
 	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrls: ['./home.component.scss'],
