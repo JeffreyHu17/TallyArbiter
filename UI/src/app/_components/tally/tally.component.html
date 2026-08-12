@@ -15,6 +15,21 @@
 				</select>
 			</div>
 		</div>
+		<div class="row" *ngIf="socketService.devices.length > 0 && socketService.videoPreview.enabled">
+			<div class="col-xs-12">
+				<div class="form-check">
+					<input
+						class="form-check-input"
+						type="checkbox"
+						id="enablePreviewOptionsInput"
+						[(ngModel)]="enablePreviewOptions"
+					/>
+					<label class="form-check-label" for="enablePreviewOptionsInput">
+						{{ 'Enable Video Preview' | translate }}
+					</label>
+				</div>
+			</div>
+		</div>
 		<div class="row">
 			<div class="col-xs-12">
 				<div class="form-check" *ngIf="socketService.devices.length > 0 && socketService.chatEnabled">
@@ -44,7 +59,19 @@
 			<h1>{{ socketService.devices[currentDeviceIdx].name }}</h1>
 			<small>{{ socketService.devices[currentDeviceIdx].description }}</small>
 		</div>
-		<div class="container flex-fill py-4" style="min-height: 50px">
+		<div
+			class="container flex-fill py-4 tally-content"
+			[class.tally-content--split]="
+				socketService.videoPreview.enabled &&
+				route.snapshot.queryParams.preview !== 'false' &&
+				socketService.chatEnabled &&
+				route.snapshot.queryParams.chat !== 'false'
+			"
+		>
+			<app-video-preview
+				*ngIf="socketService.videoPreview.enabled && route.snapshot.queryParams.preview !== 'false'"
+				[config]="socketService.videoPreview"
+			></app-video-preview>
 			<app-chat
 				*ngIf="socketService.chatEnabled && route.snapshot.queryParams.chat !== 'false'"
 				[type]="socketService.devices[currentDeviceIdx].name"

@@ -1,0 +1,59 @@
+<section class="video-preview" [attr.aria-label]="config.label">
+	<header class="video-preview__toolbar">
+		<div class="d-flex align-items-center gap-2 overflow-hidden">
+			<strong class="text-truncate">{{ config.label }}</strong>
+			<span
+				class="badge"
+				[class.text-bg-danger]="activeProtocol === 'whep'"
+				[class.text-bg-secondary]="activeProtocol === 'hls'"
+			>
+				{{ activeProtocol.toUpperCase() }}
+			</span>
+		</div>
+		<div class="d-flex align-items-center gap-2">
+			<div
+				class="btn-group btn-group-sm"
+				role="group"
+				[attr.aria-label]="'Playback protocol' | translate"
+				*ngIf="config.hls_url"
+			>
+				<button
+					type="button"
+					class="btn btn-outline-light"
+					[class.active]="activeProtocol === 'whep'"
+					(click)="useProtocol('whep')"
+				>
+					WHEP
+				</button>
+				<button
+					type="button"
+					class="btn btn-outline-light"
+					[class.active]="activeProtocol === 'hls'"
+					(click)="useProtocol('hls')"
+				>
+					HLS
+				</button>
+			</div>
+			<button
+				type="button"
+				class="btn btn-sm btn-outline-light icon-button"
+				(click)="reload()"
+				[title]="'Reconnect' | translate"
+			>
+				<i class="fas fa-rotate-right" aria-hidden="true"></i>
+				<span class="visually-hidden">{{ 'Reconnect' | translate }}</span>
+			</button>
+		</div>
+	</header>
+
+	<div class="video-preview__viewport">
+		<video #video controls muted autoplay playsinline (playing)="onPlaying()" (error)="onVideoError()"></video>
+		<div class="video-preview__status" *ngIf="status !== 'live'">
+			<div class="spinner-border spinner-border-sm" role="status" *ngIf="status !== 'error'"></div>
+			<span *ngIf="status === 'connecting'">{{ 'Connecting to low-latency preview...' | translate }}</span>
+			<span *ngIf="status === 'reconnecting'">{{ 'Reconnecting to low-latency preview...' | translate }}</span>
+			<span *ngIf="status === 'fallback'">{{ 'Connecting to HLS fallback...' | translate }}</span>
+			<span *ngIf="status === 'error'">{{ errorMessage | translate }}</span>
+		</div>
+	</div>
+</section>

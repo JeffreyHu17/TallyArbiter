@@ -36,6 +36,7 @@ export class LoginComponent {
 			case 'producer':
 			case 'errors':
 			case 'settings':
+			case 'tally':
 				break
 			default:
 				this.redirectParam = 'home'

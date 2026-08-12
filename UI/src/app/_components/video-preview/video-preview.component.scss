@@ -1,0 +1,66 @@
+:host {
+	display: block;
+	min-width: 0;
+}
+
+.video-preview {
+	background: #111;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 6px;
+	overflow: hidden;
+}
+
+.video-preview__toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	min-height: 46px;
+	padding: 0.5rem 0.75rem;
+	background: #1c1f22;
+	color: #fff;
+}
+
+.video-preview__viewport {
+	position: relative;
+	aspect-ratio: 16 / 9;
+	background: #000;
+}
+
+video {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.video-preview__status {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.65rem;
+	padding: 1rem;
+	background: rgba(0, 0, 0, 0.68);
+	color: #fff;
+	text-align: center;
+}
+
+.icon-button {
+	width: 32px;
+	height: 32px;
+	padding: 0;
+}
+
+@media (max-width: 420px) {
+	.video-preview__toolbar {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.video-preview__toolbar > :last-child {
+		width: 100%;
+		justify-content: flex-end;
+	}
+}

@@ -36,6 +36,10 @@ export class AuthorizeGuard {
 			case 'producer':
 				requiredRole = 'producer'
 				break
+
+			case 'tally':
+				requiredRole = 'tally_viewer'
+				break
 		}
 		if (this.authService.profile === undefined) {
 			console.log('Not logged in. Navigating to the login page...')

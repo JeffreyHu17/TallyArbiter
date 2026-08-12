@@ -1,0 +1,16 @@
+.tally-content {
+	display: grid;
+	align-content: start;
+	gap: 1rem;
+	min-height: 50px;
+}
+
+.tally-content app-chat {
+	min-height: 20rem;
+}
+
+@media (min-width: 992px) {
+	.tally-content--split {
+		grid-template-columns: minmax(0, 3fr) minmax(20rem, 2fr);
+	}
+}

@@ -62,6 +62,7 @@ import { secondsToHms } from './_helpers/time'
 import { currentConfig, getConfigRedacted, readConfig, SaveConfig, replaceConfig } from './_helpers/config'
 import { validateConfig } from './_helpers/configValidator'
 import { isChatEnabled } from './_helpers/chat'
+import { getVideoPreviewConfig, normalizeVideoPreviewConfig } from './_helpers/videoPreview'
 import {
 	deleteEveryErrorReport,
 	generateErrorReport,
@@ -318,12 +319,13 @@ function initialSetup() {
 		//tally/producer pages can hide it and listener clients know not to offer it
 		socket.emit('chat_enabled', isChatEnabled(currentConfig))
 
-		const requireRole = (role: string) => {
+		const requireRole = (role: string | string[]) => {
 			return new Promise((resolve, reject) => {
 				if (typeof tmpSocketAccessTokens[socket.id] === 'undefined') {
 					let error_msg = 'Access token required. Please login to use this feature.'
 					socket.emit('error', error_msg)
 					reject(error_msg)
+					return
 				}
 				let access_token = tmpSocketAccessTokens[socket.id]
 				validateAccessToken(access_token)
@@ -337,7 +339,9 @@ function initialSetup() {
 							reject(error_msg)
 							return
 						}
-						if (user.roles.split(';').includes(role) || user.roles.split(';').includes('admin')) {
+						const requiredRoles = Array.isArray(role) ? role : [role]
+						const userRoles = user.roles.split(';')
+						if (userRoles.includes('admin') || requiredRoles.some((requiredRole) => userRoles.includes(requiredRole))) {
 							resolve(user)
 						} else {
 							let error_msg = 'Access denied. You are not authorized to do this.'
@@ -441,6 +445,17 @@ function initialSetup() {
 
 		socket.on('externalAddress', () => {
 			socket.emit('externalAddress', currentConfig.externalAddress)
+		})
+
+		socket.on('get_video_preview', () => {
+			requireRole(['tally_viewer', 'settings:listeners'])
+				.then(() => {
+					socket.join('video-preview')
+					socket.emit('video_preview', getVideoPreviewConfig(currentConfig))
+				})
+				.catch((err) => {
+					logger(err, 'error')
+				})
 		})
 
 		/*socket.on('get_remote_error_opt', () => {
@@ -1151,6 +1166,19 @@ function initialSetup() {
 					//tally/producer pages hide the chat UI off the back of this
 					io.emit('chat_enabled', isChatEnabled(currentConfig))
 					logger(`Chat has been ${isChatEnabled(currentConfig) ? 'enabled' : 'disabled'}.`, 'info')
+				})
+				.catch((err) => {
+					logger(err, 'error')
+				})
+		})
+
+		socket.on('video_preview', (value: unknown) => {
+			requireRole('settings:listeners')
+				.then(() => {
+					currentConfig.video_preview = normalizeVideoPreviewConfig(value)
+					SaveConfig()
+					io.to('video-preview').emit('video_preview', currentConfig.video_preview)
+					logger(`Video preview has been ${currentConfig.video_preview.enabled ? 'enabled' : 'disabled'}.`, 'info')
 				})
 				.catch((err) => {
 					logger(err, 'error')

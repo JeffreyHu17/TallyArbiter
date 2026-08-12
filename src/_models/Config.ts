@@ -8,6 +8,7 @@ import { DeviceAction } from './DeviceAction'
 import { DeviceSource } from './DeviceSource'
 import { Source } from './Source'
 import { ConfigMQTT } from '../_modules/MQTT'
+import { VideoPreviewConfig } from './VideoPreviewConfig'
 
 export interface Config {
 	externalAddress: string
@@ -27,6 +28,7 @@ export interface Config {
 	//existed, which must keep behaving as "on", so treat only an explicit `false`
 	//as disabled (see isChatEnabled in _helpers/chat.ts)
 	chat_enabled?: boolean
+	video_preview?: VideoPreviewConfig
 	remoteErrorReporting: boolean
 	mqtt?: ConfigMQTT
 }

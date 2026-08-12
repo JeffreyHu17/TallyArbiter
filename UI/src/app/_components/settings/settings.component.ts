@@ -188,6 +188,9 @@ export class SettingsComponent implements OnInit, OnDestroy {
 		private i18n: I18nService,
 	) {
 		this.socketService.joinAdmins()
+		if (this.authService.requireRole('settings:listeners')) {
+			this.socketService.socket.emit('get_video_preview')
+		}
 		this.subscriptions.push(this.socketService.closeModals.subscribe(() => this.modalService.dismissAll()))
 		this.subscriptions.push(
 			this.socketService.scrollTallyDataSubject.subscribe(() => this.scrollToBottom(this.tallyDataContainer)),
@@ -265,6 +268,10 @@ export class SettingsComponent implements OnInit, OnDestroy {
 		if (event.nextId === 'config') {
 			this.socketService.socket.emit('get_config')
 		}
+	}
+
+	public saveVideoPreview(): void {
+		this.socketService.socket.emit('video_preview', { ...this.socketService.videoPreview })
 	}
 
 	@Confirmable('There was an unexpected error. Do you want to view the bug report?', false)
@@ -838,7 +845,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
 			...this.currentUser,
 		} as any
 		if (!userObj.roles) {
-			userObj.roles = 'tally_view'
+			userObj.roles = 'tally_viewer'
 		}
 		const arbiterObj = {
 			action: this.editingUser ? 'edit' : 'add',
@@ -1152,6 +1159,12 @@ export class SettingsComponent implements OnInit, OnDestroy {
 			],
 			externalAddress: 'http://0.0.0.0:4455/#/tally',
 			chat_enabled: true,
+			video_preview: {
+				enabled: false,
+				label: 'Return Feed',
+				whep_url: '',
+				hls_url: '',
+			},
 			remoteErrorReporting: false,
 			uuid: '',
 			mqtt: {

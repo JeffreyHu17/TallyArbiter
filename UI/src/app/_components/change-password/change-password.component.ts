@@ -38,6 +38,7 @@ export class ChangePasswordComponent {
 			case 'producer':
 			case 'errors':
 			case 'settings':
+			case 'tally':
 				break
 			default:
 				this.redirectParam = 'home'

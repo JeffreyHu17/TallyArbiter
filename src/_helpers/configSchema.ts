@@ -281,6 +281,37 @@ export default {
 			type: 'boolean',
 			default: true,
 		},
+		video_preview: {
+			description: 'Low-latency return feed shown to web tally listeners',
+			type: 'object',
+			properties: {
+				enabled: {
+					description: 'Enable the video preview for web tally listeners',
+					type: 'boolean',
+					default: false,
+				},
+				label: {
+					description: 'Label displayed above the video preview',
+					type: 'string',
+					default: 'Return Feed',
+					minLength: 1,
+					maxLength: 100,
+				},
+				whep_url: {
+					description: 'WHEP endpoint used for low-latency playback',
+					type: 'string',
+					default: '',
+					maxLength: 2048,
+				},
+				hls_url: {
+					description: 'Optional HLS playlist used as a fallback',
+					type: 'string',
+					default: '',
+					maxLength: 2048,
+				},
+			},
+			required: ['enabled', 'label', 'whep_url', 'hls_url'],
+		},
 		remoteErrorReporting: {
 			description: 'Enable remote error reporting',
 			type: 'boolean',

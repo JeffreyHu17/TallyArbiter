@@ -29,6 +29,7 @@ import { Addresses } from '../_models/Addresses'
 import { DeviceState } from '../_models/DeviceState'
 import { User } from '../_models/User'
 import { I18nService } from './i18n.service'
+import { VideoPreviewConfig } from '../_models/VideoPreviewConfig'
 
 @Injectable({
 	providedIn: 'root',
@@ -62,6 +63,12 @@ export class SocketService {
 	//server-wide chat switch. optimistic default of true so the chat UI isn't hidden
 	//for the moment between page load and the server telling us the real value
 	public chatEnabled = true
+	public videoPreview: VideoPreviewConfig = {
+		enabled: false,
+		label: 'Return Feed',
+		whep_url: '',
+		hls_url: '',
+	}
 	public deviceSources: DeviceSource[] = []
 	public addresses: Addresses = {}
 	public deviceActions: DeviceAction[] = []
@@ -384,6 +391,9 @@ export class SocketService {
 		})
 		this.socket.on('chat_enabled', (value: boolean) => {
 			this.chatEnabled = value
+		})
+		this.socket.on('video_preview', (value: VideoPreviewConfig) => {
+			this.videoPreview = { ...value }
 		})
 		this.socket.on('PortsInUse', (ports: Port[]) => {
 			this.portsInUse = ports

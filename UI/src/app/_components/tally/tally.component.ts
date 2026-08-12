@@ -7,11 +7,12 @@ import { BusOption } from 'src/app/_models/BusOption'
 import { SocketService } from 'src/app/_services/socket.service'
 import { ChatComponent } from '../chat/chat.component'
 import { TranslatePipe } from 'src/app/_pipes/translate.pipe'
+import { VideoPreviewComponent } from '../video-preview/video-preview.component'
 
 @Component({
 	selector: 'app-tally',
 	standalone: true,
-	imports: [CommonModule, FormsModule, ChatComponent, TranslatePipe],
+	imports: [CommonModule, FormsModule, ChatComponent, VideoPreviewComponent, TranslatePipe],
 	templateUrl: './tally.component.html',
 	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrls: ['./tally.component.scss'],
@@ -26,6 +27,7 @@ export class TallyComponent implements OnDestroy {
 	}
 
 	public enableChatOptions = true
+	public enablePreviewOptions = true
 
 	private deviceStateChangedSubscription: Subscription
 
@@ -41,6 +43,7 @@ export class TallyComponent implements OnDestroy {
 	) {
 		this.socketService.socket.emit('devices')
 		this.socketService.socket.emit('bus_options')
+		this.socketService.socket.emit('get_video_preview')
 
 		if ('vibrate' in navigator) {
 			this.supportsVibrate = true
@@ -107,16 +110,12 @@ export class TallyComponent implements OnDestroy {
 
 	public selectDevice(id: any) {
 		let navUrl = `/tally/${id.target.value}`
+		const queryParams: Record<string, string> = {}
 
-		if (this.enableChatOptions) {
-			this.router.navigate([navUrl])
-		} else {
-			this.router.navigate([navUrl], {
-				queryParams: {
-					chat: 'false',
-				},
-			})
-		}
+		if (!this.enableChatOptions) queryParams.chat = 'false'
+		if (!this.enablePreviewOptions) queryParams.preview = 'false'
+
+		this.router.navigate([navUrl], { queryParams })
 	}
 
 	public ngOnDestroy() {

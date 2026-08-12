@@ -13,8 +13,8 @@ import { AuthorizeGuard } from './_guards/authorize.guard'
 
 const routes: Routes = [
 	{ path: 'home', component: HomeComponent },
-	{ path: 'tally/:deviceId', component: TallyComponent },
-	{ path: 'tally', component: TallyComponent },
+	{ path: 'tally/:deviceId', component: TallyComponent, canActivate: [AuthorizeGuard] },
+	{ path: 'tally', component: TallyComponent, canActivate: [AuthorizeGuard] },
 	{ path: 'producer', component: ProducerComponent, canActivate: [AuthorizeGuard] },
 	{ path: 'settings', component: SettingsComponent, canActivate: [AuthorizeGuard] },
 	{ path: 'errors/:errorReportId', component: ErrorReportComponent, canActivate: [AuthorizeGuard] },

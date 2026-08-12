@@ -9,6 +9,7 @@ import { clone } from './clone'
 import { uuidv4 } from './uuid'
 import { addUser } from './auth'
 import { getAppDataFolder } from './appDataFolder'
+import { VideoPreviewDefaults } from './videoPreview'
 
 function getConfigFilePath(): string {
 	const configFolder = getAppDataFolder()
@@ -48,6 +49,7 @@ export const ConfigDefaults: Config = {
 	],
 	externalAddress: 'http://0.0.0.0:4455/#/tally',
 	chat_enabled: true,
+	video_preview: { ...VideoPreviewDefaults },
 	remoteErrorReporting: false,
 	uuid: '',
 	mqtt: {
